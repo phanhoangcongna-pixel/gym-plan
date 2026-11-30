@@ -1,35 +1,152 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Greek Aesthetic Gym Tracker</title>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hybrid Gym + Calisthenics · Greek Aesthetic</title>
 <style>
-:root{--bg:#0b0e13;--p:#141a22;--p2:#1b2430;--t:#edf2f7;--m:#9aa8b7;--a:#8ef0c2;--l:#283341}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b0e13,#111925 55%,#0b0e13);color:var(--t);font:15px system-ui}header,main{max-width:1050px;margin:auto;padding:24px 16px}h1{font-size:clamp(26px,5vw,40px);margin:0}header p,.muted{color:var(--m)}.stats,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:16px}.stat,.panel,.day{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:14px}.stat strong{font-size:22px;display:block}.stat span{font-size:12px;color:var(--m)}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tab,.btn{padding:10px 13px;border-radius:10px;border:1px solid var(--l);background:var(--p2);color:var(--t);cursor:pointer}.tab.active,.btn{background:var(--a);color:#08120d;font-weight:700}.section{display:none}.section.active{display:block}.day{background:var(--p2)}.day h3{margin:0 0 5px}.day p{margin:0;color:var(--m);font-size:13px}.exercise,.task{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--l);align-items:flex-start}.exercise input,.task input{accent-color:var(--a);margin-top:4px}.exbody{flex:1}.exvisual{width:126px;min-width:126px;height:88px;border-radius:10px;background:#1b2935;display:flex;align-items:center;justify-content:center;gap:2px;overflow:hidden}.exvisual.photos img{width:50%;height:100%;object-fit:cover;display:block}.exvisual span{font-size:10px;color:var(--m)}.exvisual svg{width:100%;height:100%}.exvisual .figure{stroke:#a8c8d9;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}.exvisual .accent{stroke:#8ef0c2;stroke-width:4;stroke-linecap:round;fill:none}.exvisual .weight{fill:#8ef0c2;stroke:#8ef0c2}.exbody strong{display:block}.exbody small{display:block;color:var(--m);margin-top:3px}.exmeta{color:var(--a);font-size:13px}.link{color:var(--a)}.progress{height:8px;background:#26313d;border-radius:8px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--a);width:0}input[type=number],input[type=date]{background:#0e141c;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:10px;width:100%}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--l);text-align:left}.note{padding:12px;border-left:3px solid var(--a);background:#12201c;border-radius:8px;font-size:13px}footer{text-align:center;color:var(--m);font-size:12px;padding:20px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
-</style></head><body><header><h1>GYM PLAN · Greek Aesthetic</h1><p>4 days/week · 4 buổi/tuần | Lean bulk · Tăng cơ ít mỡ | V-shape · Dáng chữ V | Tư thế · Posture · Tư thế | Tracker · Theo dõi</p></header><main>
-<div class="stats"><div class="stat"><strong>4× / tuần</strong><span>Lịch tập · Training split</span></div><div class="stat"><strong>~2,400 kcal</strong><span>Mức calo khởi đầu · Starting calories</span></div><div class="stat"><strong>120 g</strong><span>Đạm mỗi ngày · Protein/day</span></div><div class="stat"><strong>10–12 min</strong><span>Tư thế mỗi ngày · Daily posture</span></div></div>
-<nav><button class="tab active" data-tab="week">Lịch tuần · Weekly schedule</button><button class="tab" data-tab="workouts">Bài tập · Workouts</button><button class="tab" data-tab="food">Ăn uống · Nutrition</button><button class="tab" data-tab="posture">Tư thế · Posture</button><button class="tab" data-tab="progress">Tiến độ · Progress</button></nav>
-<section id="week" class="section active"><div class="panel"><h2>Lịch tập</h2><div class="progress"><div id="weekbar"></div></div><div id="weekpercent" class="muted"></div><div class="grid" id="days"></div><h3>Checklist tuần · Weekly checklist</h3><div id="weekcheck"></div><button class="tab" onclick="resetChecks('week')">Đặt lại tuần · Reset week</button></div></section>
-<section id="workouts" class="section"><div class="panel"><h2>Checklist bài tập · Workout checklist</h2><p class="muted">Tuần 1–2 quay lại / Weeks 1–2 comeback: mỗi bài 2 set nhẹ / 2 light sets, chừa 3 reps (RIR 3). Từ tuần 3 / Week 3+: theo số set ghi trong plan. Đạt mức reps cao với form chuẩn thì tăng tạ nhỏ / Increase weight when top reps are clean.</p><div id="workoutContent"></div></div></section>
-<section id="food" class="section"><div class="panel"><h2>Dinh dưỡng · Nutrition | Lean bulk · Tăng cơ ít mỡ</h2><div class="grid"><div class="day"><h3>Calories · Năng lượng</h3><b>~2,400 kcal/day</b><p>Protein 120g · Fat ~70g · Carbs ~330g (ước tính khởi đầu)</p></div><div class="day"><h3>Tăng cân · Weight gain</h3><b>0.15–0.3 kg/tuần · per week</b><p>Cân lấy trung bình 7 ngày / 7-day average. Nếu 2 tuần không tăng / No gain for 2 weeks: +100–150 kcal.</p></div></div><h3>Gợi ý thực đơn · Meal template</h3><div class="exercise"><div class="exbody"><b>Breakfast · Bữa sáng</b><small>Oats 80g · milk 250ml · banana · Greek yogurt 150g · peanut butter 15g</small></div></div><div class="exercise"><div class="exbody"><b>Lunch · Bữa trưa</b><small>Cooked rice 250–300g · chicken 150–180g · vegetables 200g · olive oil</small></div></div><div class="exercise"><div class="exbody"><b>Pre-workout · Trước tập</b><small>2 slices bread · banana · yogurt or milk</small></div></div><div class="exercise"><div class="exbody"><b>Dinner · Bữa tối</b><small>Fish 150–180g · rice 250–300g · vegetables</small></div></div><div class="exercise"><div class="exbody"><b>Optional · Ăn thêm</b><small>Skyr/Greek yogurt 200g + fruit; nuts if extra calories needed</small></div></div><h3>Danh sách mua đồ ở Đức · German grocery list</h3><p>Hähnchenbrust · mageres Rinderhack · Eier · Skyr · Magerquark · Haferflocken · Reis · Kartoffeln · TK-Gemüse · Fisch</p><div class="note">Creatine monohydrate 3–5g/ngày (tùy chọn, không cần loading) / optional. Whey / đạm whey tùy chọn. Cardio 1–2 buổi/tuần, 20–25 phút nhẹ-vừa / easy-moderate.</div></div></section>
-<section id="posture" class="section"><div class="panel"><h2>Tư thế mỗi ngày · Routine tư thế hằng ngày · Daily posture routine (10–12 phút)</h2><p class="muted">Khi làm nail / During nail work: mỗi 30–45 phút đứng và đổi tư thế 1–2 phút / stand and change position. Nâng tay khách hoặc mặt bàn / raise client hand or work surface để giảm cúi cổ / reduce neck bending.</p><div id="posturelist"></div><button class="tab" onclick="resetChecks('posture')">Đặt lại routine · Reset routine</button><div class="note">Không cần gồng posture cả ngày. Nếu đau kéo dài, tê/yếu hoặc biến dạng cứng rõ: khám/physio.</div></div></section>
-<section id="progress" class="section"><div class="panel"><h2>Tiến độ · Nhật ký tiến độ · Progress log</h2><div class="grid"><div><label>Ngày · Date</label><input type="date" id="logdate"></div><div><label>Cân nặng · Weight (kg)</label><input type="number" step=".1" id="weight" placeholder="59.0"></div><div><label>Vòng eo · Waist (cm)</label><input type="number" step=".1" id="waist"></div><div style="align-self:end"><button class="btn" onclick="addLog()">Lưu dữ liệu · Save log</button></div></div><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Ngày · Date</th><th>Kg · Weight</th><th>Eo · Waist</th><th></th></tr></thead><tbody id="logs"></tbody></table></div><button class="tab" onclick="clearLogs()">Xóa nhật ký · Clear logs</button></div></section>
-<footer>Checklist và nhật ký được lưu trên trình duyệt này / Saved in this browser; không đồng bộ giữa thiết bị / not synced across devices.</footer></main>
+:root{--bg:#0b0e13;--p:#141a22;--p2:#1b2430;--t:#edf2f7;--m:#9aa8b7;--a:#8ef0c2;--l:#283341}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b0e13,#111925 55%,#0b0e13);color:var(--t);font:15px system-ui}
+header,main{max-width:1100px;margin:auto;padding:24px 16px}h1{font-size:clamp(27px,5vw,42px);margin:0}h2{margin-top:0}h3{margin-bottom:6px}
+header p,.muted,small{color:var(--m)}.stats,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stats{grid-template-columns:repeat(4,1fr);margin:16px 0}
+.stat,.panel,.day{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:14px}.stat strong{font-size:22px;display:block}.stat span{font-size:12px;color:var(--m)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tab,.btn{padding:10px 13px;border-radius:10px;border:1px solid var(--l);background:var(--p2);color:var(--t);cursor:pointer}.tab.active,.btn{background:var(--a);color:#08120d;font-weight:700}
+.section{display:none}.section.active{display:block}.day{background:var(--p2)}.day p{margin:0;color:var(--m);font-size:13px}
+.exercise,.task{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--l);align-items:flex-start}.exercise input,.task input{accent-color:var(--a);margin-top:4px}
+.exbody{flex:1;min-width:0}.exbody strong{display:block}.exbody small{display:block;margin-top:4px;line-height:1.45}.exmeta{color:var(--a);font-size:13px;white-space:nowrap}
+.exvisual{width:160px;min-width:160px;height:112px;border-radius:10px;background:#1b2935;overflow:hidden;display:flex}.exvisual img{width:50%;height:100%;object-fit:cover}.exvisual .fallback{margin:auto;color:var(--m);font-size:12px}
+.progress{height:8px;background:#26313d;border-radius:8px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--a);width:0}
+input[type=number],input[type=date]{background:#0e141c;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:10px;width:100%}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--l);text-align:left}
+.note{padding:12px;border-left:3px solid var(--a);background:#12201c;border-radius:8px;font-size:13px}
+.day details{margin-top:10px}summary{cursor:pointer;padding:12px 0;color:var(--a);font-weight:bold}
+.link{color:var(--a);background:none;border:0;cursor:pointer}footer{text-align:center;color:var(--m);font-size:12px;padding:20px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.exercise{flex-wrap:wrap}.exvisual{width:100%;height:170px}.exmeta{margin-left:auto}}
+</style></head>
+<body>
+<header><h1>HYBRID · GREEK AESTHETIC</h1><p>Gym + Calisthenics · Tăng cơ | V-shape · Upper chest · Broad shoulders · Strong back · Core & posture</p></header>
+<main>
+<div class="stats">
+<div class="stat"><strong>6 ngày</strong><span>Training + recovery rhythm</span></div>
+<div class="stat"><strong>2,300–2,400</strong><span>kcal/ngày · Starting target</span></div>
+<div class="stat"><strong>110–130 g</strong><span>Protein/ngày</span></div>
+<div class="stat"><strong>0.15–0.3 kg</strong><span>Tăng cân/tuần · Weekly gain target</span></div>
+</div>
+<nav>
+<button class="tab active" data-tab="week">Lịch tuần · Weekly</button><button class="tab" data-tab="workouts">Bài tập · Exercises</button><button class="tab" data-tab="food">Dinh dưỡng · Nutrition</button><button class="tab" data-tab="posture">Tư thế · Posture</button><button class="tab" data-tab="progress">Tiến độ · Progress</button>
+</nav>
+<section id="week" class="section active"><div class="panel"><h2>Lịch tập Hybrid · Weekly Schedule</h2><p class="muted">Tuần 1: mỗi bài gym 2 set nhẹ, chừa 3–4 reps. Tuần 2: 2 set, tăng reps/tạ từ từ. Từ tuần 3: dùng đủ số set ghi trong lịch.</p><div class="progress"><div id="weekbar"></div></div><div id="weekpercent" class="muted"></div><div class="grid" id="days"></div><h3>Checklist ngày tập · Weekly checklist</h3><div id="weekcheck"></div><button class="tab" onclick="resetChecks('week')">Đặt lại tuần · Reset week</button></div></section>
+<section id="workouts" class="section"><div class="panel"><h2>Chi tiết bài tập · Exercise Library</h2><p class="muted">Tên tiếng Việt + English · Set × reps. Hình minh họa từng bài ở ngay bên cạnh. Bấm vào từng ngày để mở/đóng bài tập.</p><div id="workoutContent"></div></div></section>
+<section id="food" class="section"><div class="panel"><h2>Dinh dưỡng tăng cơ · Lean Bulk Nutrition</h2><div class="grid">
+<div class="day"><h3>Calories · Năng lượng</h3><b>2,300–2,400 kcal/ngày</b><p>Điểm bắt đầu để theo dõi cân nặng, điều chỉnh theo trung bình 7 ngày</p></div>
+<div class="day"><h3>Macros · Dinh dưỡng</h3><b>Protein 110–130g</b><p>Fat 60–75g; carbs dùng phần calories còn lại</p></div>
+<div class="day"><h3>Weight gain · Tăng cân</h3><b>0.15–0.3 kg/tuần</b><p>Nếu cân trung bình không tăng trong 2 tuần, thêm 100–150 kcal/ngày</p></div>
+<div class="day"><h3>Supplements · Bổ sung</h3><b>Creatine 3–5g/ngày</b><p>Whey tùy chọn để đủ protein; không bắt buộc</p></div></div>
+<h3>Gợi ý bữa ăn · Meal template</h3>
+<div class="task"><div><b>Breakfast · Bữa sáng</b><br><small>Oats + milk + banana + Greek yogurt/Skyr + peanut butter</small></div></div>
+<div class="task"><div><b>Lunch · Bữa trưa</b><br><small>Rice/potatoes + chicken/beef + vegetables + olive oil</small></div></div>
+<div class="task"><div><b>Pre-workout · Trước tập</b><br><small>Bread + banana + yogurt hoặc milk</small></div></div>
+<div class="task"><div><b>Dinner · Bữa tối</b><br><small>Fish/chicken + rice/potatoes + vegetables</small></div></div>
+<div class="task"><div><b>Snack · Bữa phụ</b><br><small>Skyr/Magerquark + fruit; nuts nếu cần thêm calories</small></div></div>
+<div class="note">Khi tăng cân, ưu tiên tăng từ từ và theo dõi sức mạnh, vòng eo và cân nặng trung bình; không cần ép ăn quá mức.</div></div></section>
+<section id="posture" class="section"><div class="panel"><h2>Posture Routine · Routine chỉnh tư thế</h2><p class="muted">Làm vào thứ 4 và thứ 6; có thể thêm 5–10 phút nhẹ vào ngày khác. Khi làm nail, cứ 30–45 phút đứng dậy và đổi tư thế 1–2 phút.</p><div id="posturelist"></div><div class="note">Tập trung kiểm soát nhẹ nhàng, không cố ưỡn lưng hoặc kéo cổ quá mức. Nếu có đau kéo dài, tê/yếu hoặc đau lan, nên trao đổi với chuyên gia y tế/physio.</div></div></section>
+<section id="progress" class="section"><div class="panel"><h2>Progress Log · Nhật ký tiến độ</h2><div class="grid"><div><label>Ngày · Date</label><input type="date" id="logdate"></div><div><label>Cân nặng · Weight (kg)</label><input type="number" step=".1" id="weight" placeholder="59.0"></div><div><label>Vòng eo · Waist (cm)</label><input type="number" step=".1" id="waist"></div><div style="align-self:end"><button class="btn" onclick="addLog()">Lưu dữ liệu · Save</button></div></div><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Ngày</th><th>Cân nặng</th><th>Vòng eo</th><th></th></tr></thead><tbody id="logs"></tbody></table></div><button class="tab" onclick="clearLogs()">Xóa nhật ký · Clear logs</button></div></section>
+<footer>Checklist và nhật ký lưu trên trình duyệt này · Saved locally in this browser</footer>
+</main>
 <script>
-const days=['Monday · Upper A','Tuesday · Lower A + Abs','Wednesday · Rest + posture','Thursday · Upper B','Friday · Rest + posture','Saturday · Lower B + Abs','Sunday · Rest'];
-const workouts={
-'Monday · Upper A':[['Incline Dumbbell Press — Đẩy tạ đơn ghế dốc','3 × 8–12','Ghế nghiêng ~30°, ưu tiên upper chest'],['Lat Pulldown — Kéo xô','3 × 8–12','Kéo khuỷu về phía hông, không giật người'],['Chest Supported Row — Kéo lưng có tựa ngực','3 × 10–12','Ngực tựa pad, siết lưng'],['Cable Lateral Raise — Nâng vai ngang với cáp','3 × 12–15 / bên','Nâng ngang, không shrug'],['Reverse Pec Deck — Dang vai sau máy','3 × 12–15','Rear delt, kiểm soát'],['Triceps Rope Pushdown — Đẩy tay sau với dây','2 × 10–15','Khuỷu cố định']],
-'Tuesday · Lower A + Abs':[['Leg Press — Đạp chân máy','3 × 10–12','Lưng áp tựa, range thoải mái'],['Romanian Deadlift — Deadlift Romania','3 × 8–10','Hinge hông, lưng trung tính'],['Seated Leg Curl — Cuốn đùi sau ngồi','3 × 10–15','Kiểm soát chiều về'],['Standing Calf Raise — Nhón bắp chân đứng','3 × 12–15','Pause ở stretch và đỉnh'],['Cable Crunch — Gập bụng với cáp','3 × 12–15','Cuộn thân, không kéo bằng tay'],['Hanging Knee Raise — Treo người nâng gối','3 × 10–15','Cuộn pelvis, không swing']],
-'Thursday · Upper B':[['Machine Chest Press — Đẩy ngực máy','3 × 8–12','Chỉnh ghế, tay ngang ngực'],['Seated Cable Row — Kéo cáp ngồi','3 × 10–12','Không ngả người quá'],['Shoulder Press Machine — Đẩy vai máy','2 × 8–12','Nếu khó chịu/đau thì giảm hoặc bỏ'],['Straight Arm Pulldown — Kéo xô tay thẳng','3 × 12–15','Kéo bằng lats, tay hơi cong'],['Dumbbell Lateral Raise — Nâng tạ đơn ngang vai','3 × 12–15','Kiểm soát'],['Dumbbell Biceps Curl — Cuốn tạ đơn tập tay trước','3 × 10–12','Không đung đưa'],['Face Pull — Kéo dây về mặt','3 × 12–15','Kéo về mặt, khuỷu mở']],
-'Saturday · Lower B + Abs':[['Goblet Squat — Squat ôm tạ','3 × 10–12','Squat range thoải mái'],['Bulgarian Split Squat — Squat Bulgaria','2 × 8–10 / chân','2 tuần đầu bodyweight'],['Hip Thrust — Đẩy hông','3 × 10–12','Pause, siết glutes'],['Leg Extension — Duỗi đùi máy','3 × 12–15','Không đá bật'],['Reverse Crunch — Gập bụng ngược','3 × 12–15','Cuộn hông khỏi bench'],['Plank — Plank giữ thân','3 × 30–45 giây','Giữ core ổn định']]
-};
-const posture=[['Chin tuck — Thu cằm','2 × 10 · giữ 3–5 giây'],['Doorway chest stretch — Giãn ngực khung cửa','2 × 30 giây'],['Thoracic extension — Duỗi lưng ngực','2 × 8–10'],['Wall slides — Trượt tay trên tường','2 × 10'],['Band pull-apart — Kéo dây mở tay','2 × 15']];
-const photoMap={"Incline Dumbbell Press":"Incline_Dumbbell_Press","Lat Pulldown":"Close-Grip_Front_Lat_Pulldown","Chest Supported Row":"Bent_Over_Two-Dumbbell_Row","Cable Lateral Raise":"Cable_Seated_Lateral_Raise","Reverse Pec Deck":"Reverse_Flyes","Triceps Rope Pushdown":"Triceps_Pushdown","Leg Press":"Leg_Press","Romanian Deadlift":"Romanian_Deadlift","Seated Leg Curl":"Seated_Leg_Curl","Standing Calf Raise":"Standing_Calf_Raises","Cable Crunch":"Cable_Crunch","Hanging Knee Raise":"Hanging_Leg_Raise","Machine Chest Press":"Cable_Chest_Press","Seated Cable Row":"Seated_Cable_Rows","Shoulder Press Machine":"Alternating_Cable_Shoulder_Press","Straight Arm Pulldown":"Rope_Straight-Arm_Pulldown","Dumbbell Lateral Raise":"Cable_Seated_Lateral_Raise","Dumbbell Biceps Curl":"Alternate_Incline_Dumbbell_Curl","Face Pull":"Face_Pull","Goblet Squat":"Goblet_Squat","Bulgarian Split Squat":"Barbell_Side_Split_Squat","Hip Thrust":"Barbell_Hip_Thrust","Leg Extension":"Leg_Extensions","Reverse Crunch":"Reverse_Crunch","Plank":"Plank"};
-const key='greekGymTrackerV1';let state=JSON.parse(localStorage.getItem(key)||'{}');function save(){localStorage.setItem(key,JSON.stringify(state))}
-function checklist(el,items,prefix){el.innerHTML=items.map((v,i)=>'<div class="task"><input type="checkbox" data-key="'+prefix+'_'+i+'" '+(state[prefix+'_'+i]?'checked':'')+'><label>'+v+'</label></div>').join('');el.querySelectorAll('input').forEach(x=>x.onchange=()=>{state[x.dataset.key]=x.checked;save();updateWeek()})}
-function updateWeek(){let n=days.filter((_,i)=>state['week_'+i]).length;weekbar.style.width=n/7*100+'%';weekpercent.textContent=n+'/7 ngày hoàn thành'}
-document.querySelectorAll('.tab').forEach(b=>b.dataset.tab&&b.addEventListener('click',()=>{document.querySelectorAll('.tab,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
-document.getElementById('days').innerHTML=days.map(d=>'<div class="day"><h3>'+d+'</h3><p>'+({'Monday · Upper A':'Upper chest · lats · delts','Tuesday · Lower A + Abs':'Legs · hamstrings · core','Wednesday · Rest + posture':'Tư thế · Posture routine · walk optional','Thursday · Upper B':'Chest · back · shoulders · arms','Friday · Rest + posture':'Tư thế · Posture routine · light movement','Saturday · Lower B + Abs':'Quads · glutes · core','Sunday · Rest':'Recovery · sleep · reset'}[d])+'</p></div>').join('');
-checklist(document.getElementById('weekcheck'),days,'week');let wc=document.getElementById('workoutContent');function exercisePhotos(exerciseName){const key=Object.keys(photoMap).find(k=>exerciseName.startsWith(k));const id=key?photoMap[key]:null;if(!id)return '<div class="exvisual"><span>No photo</span></div>';const base='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'+id+'/';return '<div class="exvisual photos"><img loading="lazy" src="'+base+'0.jpg" alt="'+key+' demo"><img loading="lazy" src="'+base+'1.jpg" alt="'+key+' demo"></div>'}
-document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG'&&e.target.closest('.exvisual'))e.target.style.display='none'},true);wc.innerHTML=Object.entries(workouts).map(([day,exs])=>'<details open><summary style="cursor:pointer;padding:12px 0;color:var(--a);font-weight:bold">'+({"Monday · Upper A":"Thứ 2 · Upper A (Thân trên A)","Tuesday · Lower A + Abs":"Thứ 3 · Lower A + Abs (Thân dưới + bụng A)","Thursday · Upper B":"Thứ 5 · Upper B (Thân trên B)","Saturday · Lower B + Abs":"Thứ 7 · Lower B + Abs (Thân dưới + bụng B)"}[day]||day)+'</summary>'+exs.map((e,i)=>{let id='ex_'+day.replaceAll(' ','_')+'_'+i;return '<div class="exercise"><input type="checkbox" data-key="'+id+'" '+(state[id]?'checked':'')+'>'+exercisePhotos(e[0])+ '<div class="exbody"><strong>'+e[0]+'</strong><small>'+e[2]+'</small></div><div class="exmeta">'+e[1]+'</div></div>'}).join('')+'</details>').join('');wc.querySelectorAll('input').forEach(x=>x.onchange=()=>{state[x.dataset.key]=x.checked;save()});
-checklist(document.getElementById('posturelist'),posture.map(x=>x[0]+' · '+x[1]),'posture');
-function resetChecks(p){Object.keys(state).filter(k=>k.startsWith(p+'_')).forEach(k=>delete state[k]);save();location.reload()}
-logdate.value=new Date().toISOString().slice(0,10);function addLog(){if(!logdate.value||!weight.value)return alert('Nhập ngày và cân nặng nhé');state.logs=state.logs||[];state.logs.push({date:logdate.value,w:weight.value,wa:waist.value});save();renderLogs();weight.value='';waist.value=''}function renderLogs(){logs.innerHTML=(state.logs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)).map((r,i)=>'<tr><td>'+r.date+'</td><td>'+r.w+'</td><td>'+ (r.wa||'—')+'</td><td><button class="link" onclick="removeLog('+i+')">Xóa</button></td></tr>').join('')}function removeLog(i){let sorted=(state.logs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));let entry=sorted[i];state.logs=state.logs.filter(x=>x!==entry);save();renderLogs()}function clearLogs(){if(confirm('Xóa toàn bộ progress logs?')){state.logs=[];save();renderLogs()}}
+const days=[
+['Monday · Thứ 2','Upper A + Push-up','Ngực trên · xô · lưng giữa · vai · tay'],
+['Tuesday · Thứ 3','Lower A + Abs','Chân · đùi sau · bụng'],
+['Wednesday · Thứ 4','Calisthenics + Posture + Cardio','Kỹ năng xà · tư thế · đi bộ'],
+['Thursday · Thứ 5','Upper B + Dips','Lưng · ngực · vai · tay · dips'],
+['Friday · Thứ 6','Light Calisthenics + Posture','Calisthenics nhẹ · tư thế · đi bộ'],
+['Saturday · Thứ 7','Lower B + Abs','Đùi · mông · bắp chân · bụng'],
+['Sunday · Chủ nhật','Rest · Nghỉ','Phục hồi; đi bộ nhẹ nếu thích']
+];
+const workouts=[
+{day:'Monday · Thứ 2 — Upper A + Push-up',items:[
+['Incline Dumbbell Press — Đẩy tạ đơn ghế dốc','3 × 8–12','Tập trung ngực trên; ghế nghiêng khoảng 30°','incline-dumbbell-press'],
+['Lat Pulldown — Kéo xô máy','3 × 8–12','Kéo khuỷu tay xuống, tránh giật người','lat-pulldown'],
+['Chest-Supported Row — Kéo lưng có tựa ngực','3 × 10–12','Siết lưng giữa, không nhún vai','chest-supported-row'],
+['Dumbbell Lateral Raise — Nâng tạ đơn ngang vai','3 × 12–15','Nâng có kiểm soát, không shrug','dumbbell-lateral-raise'],
+['Reverse Fly — Dang tay tập vai sau','2 × 12–15','Giữ cổ trung tính, siết vai sau','reverse-fly'],
+['Biceps Curl — Cuốn tạ tay trước','2 × 10–12','Khuỷu giữ gần thân','biceps-curl'],
+['Triceps Pushdown — Đẩy cáp tay sau','2 × 10–12','Giữ khuỷu cố định','triceps-pushdown'],
+['Wrist Curl — Cuốn cổ tay','2 × 12–15','Nhẹ và chậm; hỗ trợ cẳng tay','wrist-curl'],
+['Push-up — Hít đất','2 × 8–15','Giữ thân người thành một đường thẳng','push-up'],
+['Treadmill Walking — Đi bộ máy','10 phút','Đi bộ nhẹ sau buổi tập','treadmill-walking']
+]},
+{day:'Tuesday · Thứ 3 — Lower A + Abs',items:[
+['Leg Press — Đạp chân máy','3 × 8–12','Lưng áp tựa, chỉ hạ sâu trong biên độ thoải mái','leg-press'],
+['Romanian Deadlift (RDL) — Deadlift Romania','3 × 8–10','Đẩy hông ra sau, giữ lưng trung tính','romanian-deadlift'],
+['Leg Curl — Cuốn đùi sau máy','3 × 10–12','Kiểm soát cả chiều kéo và trả','leg-curl'],
+['Leg Extension — Duỗi đùi máy','2 × 12–15','Không đá bật tạ','leg-extension'],
+['Calf Raise — Nhón bắp chân','3 × 12–15','Dừng nhẹ ở vị trí co và giãn','calf-raise'],
+['Cable Crunch — Gập bụng với cáp','3 × 12–15','Cuộn thân, không kéo bằng tay','cable-crunch'],
+['Dead Bug — Động tác con bọ chết','2 × 10 mỗi bên','Giữ lưng dưới ổn định','dead-bug']
+]},
+{day:'Wednesday · Thứ 4 — Calisthenics + Posture + Cardio',items:[
+['Dead Hang — Treo người trên xà','3 × 20–40 giây','Thả lỏng có kiểm soát; dừng nếu đau vai','dead-hang'],
+['Scapular Pull-up — Nhún bả vai trên xà','2 × 8–10','Giữ khuỷu thẳng, chuyển động từ bả vai','scapular-pull-up'],
+['Negative Pull-up — Hạ người từ xà','2 × 3 reps, hạ 3–5 giây','Bước lên vị trí cằm qua xà rồi hạ chậm; nếu chưa làm được, thay Assisted Pull-up 2 × 8–10','negative-pull-up'],
+['Chin Tuck — Thu cằm','2 × 10','Giữ 3–5 giây, không cúi đầu','chin-tuck'],
+['Wall Slide — Trượt tay trên tường','2 × 12','Giữ xương sườn không bật lên','wall-slide'],
+['Thoracic Extension — Duỗi lưng ngực','2 × 10','Duỗi nhẹ qua lưng trên','thoracic-extension'],
+['Band Pull-apart — Kéo dây mở tay','2 × 15–20','Vai hạ, không ưỡn lưng','band-pull-apart'],
+['Doorway Chest Stretch — Giãn ngực khung cửa','2 × 30 giây','Căng nhẹ phần ngực trước','doorway-chest-stretch'],
+['Treadmill Walking — Đi bộ máy','20 phút tuần 1; từ tuần 2: 25 phút','Nhịp độ nhẹ-vừa, vẫn nói chuyện được','treadmill-walking']
+]},
+{day:'Thursday · Thứ 5 — Upper B + Dips',items:[
+['Assisted Pull-up — Kéo xà có trợ lực','3 × 8–10','Chọn mức trợ lực để reps mượt','assisted-pull-up'],
+['Seated Cable Row — Kéo cáp ngồi','3 × 10–12','Ngực mở, không ngả lưng quá nhiều','seated-cable-row'],
+['Shoulder Press — Đẩy vai','2 × 8–10','Không ưỡn lưng; dừng nếu đau','shoulder-press'],
+['Chest Press — Đẩy ngực máy','3 × 8–12','Kiểm soát đường đẩy','chest-press'],
+['Cable Lateral Raise — Nâng vai ngang với cáp','3 × 12–15','Không nhún vai','cable-lateral-raise'],
+['Face Pull — Kéo dây về mặt','3 × 12–15','Kéo về ngang mặt, khuỷu mở','face-pull'],
+['Biceps Curl — Cuốn tay trước','2 × 10–12','Không đung đưa người','biceps-curl'],
+['Reverse Curl — Cuốn tạ tay ngược','2 × 10–12','Lòng bàn tay úp, cổ tay trung tính','reverse-curl'],
+['Assisted Dip — Hít xà kép có trợ lực','2 × 6–10','Chọn trợ lực, vai không đau','assisted-dip'],
+['Treadmill Walking — Đi bộ máy','10 phút','Nhẹ nhàng sau tập','treadmill-walking']
+]},
+{day:'Friday · Thứ 6 — Light Calisthenics + Posture',items:[
+['Push-up — Hít đất','2 × 8–15','Tập nhẹ, không cần đến failure','push-up'],
+['Inverted Row — Kéo người dưới thanh ngang','2 × 8–12','Nếu có thiết bị; thân người thẳng','inverted-row'],
+['Band Pull-apart — Kéo dây mở tay','2 × 15–20','Nhẹ, kiểm soát','band-pull-apart'],
+['Chin Tuck — Thu cằm','2 × 10','Giữ 3–5 giây','chin-tuck'],
+['Wall Slide — Trượt tay trên tường','2 × 12','Không nhún vai','wall-slide'],
+['Doorway Chest Stretch — Giãn ngực khung cửa','2 × 30 giây','Không ép quá mức','doorway-chest-stretch'],
+['Thoracic Extension — Duỗi lưng ngực','2 × 10','Di chuyển nhẹ nhàng','thoracic-extension'],
+['Treadmill Walking — Đi bộ máy','25 phút','Nhẹ-vừa; nếu mệt, chỉ làm posture + cardio','treadmill-walking']
+]},
+{day:'Saturday · Thứ 7 — Lower B + Abs',items:[
+['Goblet Squat OR Smith Machine Squat — Squat ôm tạ hoặc squat máy Smith','3 × 8–12','Chọn MỘT trong hai, không làm cả hai','goblet-squat'],
+['Bulgarian Split Squat — Squat Bulgaria','2 × 8–10 mỗi chân','Giữ thăng bằng; kiểm soát gối','bulgarian-split-squat'],
+['Hip Thrust — Đẩy hông','3 × 8–12','Dừng ở đỉnh và siết mông','hip-thrust'],
+['Leg Curl — Cuốn đùi sau máy','3 × 10–12','Kiểm soát chiều về','leg-curl'],
+['Calf Raise — Nhón bắp chân','3 × 12–15','Đủ biên độ thoải mái','calf-raise'],
+['Hanging Knee Raise — Treo người nâng gối','3 × 10–15','Nếu chưa làm được, thay Reverse Crunch 3 × 12–15','hanging-knee-raise'],
+['Plank — Plank giữ thân','3 × 30–45 giây','Siết bụng, không võng lưng','plank']
+]},
+{day:'Sunday · Chủ nhật — Rest',items:[['Easy Walk — Đi bộ thư giãn','20–30 phút tùy thích','Nghỉ ngơi và phục hồi; không bắt buộc','treadmill-walking']]}
+];
+const postureItems=['Chin Tuck — Thu cằm · 2 × 10','Wall Slide — Trượt tay trên tường · 2 × 12','Thoracic Extension — Duỗi lưng ngực · 2 × 10','Band Pull-apart — Kéo dây mở tay · 2 × 15–20','Doorway Chest Stretch — Giãn ngực khung cửa · 2 × 30 giây'];
+const storageKey='hybridGreekPlanV2';let state=JSON.parse(localStorage.getItem(storageKey)||'{}');
+function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
+function updateWeek(){const n=days.filter((d,i)=>state['week_'+i]).length;document.getElementById('weekbar').style.width=(n/7*100)+'%';document.getElementById('weekpercent').textContent=n+'/7 ngày hoàn thành'}
+function renderChecklist(el,items,prefix){el.innerHTML=items.map((v,i)=>'<div class="task"><input type="checkbox" data-key="'+prefix+'_'+i+'" '+(state[prefix+'_'+i]?'checked':'')+'><label>'+v+'</label></div>').join('');el.querySelectorAll('input').forEach(x=>x.onchange=()=>{state[x.dataset.key]=x.checked;save();updateWeek()})}
+function resetChecks(prefix){Object.keys(state).filter(k=>k.startsWith(prefix+'_')).forEach(k=>delete state[k]);save();location.reload()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+document.getElementById('days').innerHTML=days.map((d,i)=>'<div class="day"><h3>'+d[0]+'</h3><b>'+d[1]+'</b><p>'+d[2]+'</p></div>').join('');
+renderChecklist(document.getElementById('weekcheck'),days.map(d=>d[0]+' · '+d[1]),'week');
+function imageMarkup(ex){const label=ex[0].split(' — ')[0].split(' OR ')[0];const q=encodeURIComponent(label+' exercise gym demonstration');const fallback='<div class="fallback">Exercise demo</div>';return '<div class="exvisual"><img loading="lazy" src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'+ex[3]+'/0.jpg" alt="'+label+' demonstration" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'<div class=fallback>Demo image unavailable</div>\'"></div>'}
+const wc=document.getElementById('workoutContent');
+wc.innerHTML=workouts.map((day,di)=>'<details '+(di<2?'open':'')+'><summary>'+day.day+' · '+day.items.length+' items</summary>'+day.items.map((ex,i)=>{const id='exercise_'+di+'_'+i;return '<div class="exercise"><input type="checkbox" data-key="'+id+'" '+(state[id]?'checked':'')+'>'+imageMarkup(ex)+'<div class="exbody"><strong>'+ex[0]+'</strong><small>'+ex[2]+'</small></div><div class="exmeta">'+ex[1]+'</div></div>'}).join('')+'</details>').join('');
+wc.querySelectorAll('input').forEach(x=>x.onchange=()=>{state[x.dataset.key]=x.checked;save()});
+renderChecklist(document.getElementById('posturelist'),postureItems,'posture');
+document.getElementById('logdate').value=new Date().toISOString().slice(0,10);
+function addLog(){const date=document.getElementById('logdate').value,w=document.getElementById('weight').value,wa=document.getElementById('waist').value;if(!date||!w)return alert('Nhập ngày và cân nặng nhé');state.logs=state.logs||[];state.logs.push({date,w,wa});save();renderLogs();document.getElementById('weight').value='';document.getElementById('waist').value=''}
+function renderLogs(){const body=document.getElementById('logs');body.innerHTML=(state.logs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)).map((r,i)=>'<tr><td>'+r.date+'</td><td>'+r.w+'</td><td>'+(r.wa||'—')+'</td><td><button class="link" onclick="removeLog('+i+')">Xóa</button></td></tr>').join('')}
+function removeLog(i){const sorted=(state.logs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));const entry=sorted[i];state.logs=state.logs.filter(x=>x!==entry);save();renderLogs()}
+function clearLogs(){if(confirm('Xóa toàn bộ nhật ký?')){state.logs=[];save();renderLogs()}}
 updateWeek();renderLogs();
-</script><footer style="max-width:1050px;margin:auto;padding:10px 16px 24px;color:var(--m);font-size:11px">Exercise demonstration photos: Free Exercise DB · <a style="color:var(--a)" href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">public-domain dataset</a></footer></body></html>
+</script>
+</body></html>
