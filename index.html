@@ -13,14 +13,14 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tab,.btn{padding:10p
 .section{display:none}.section.active{display:block}.day{background:var(--p2)}.day p{margin:0;color:var(--m);font-size:13px}
 .exercise,.task{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--l);align-items:flex-start}.exercise input,.task input{accent-color:var(--a);margin-top:4px}
 .exbody{flex:1;min-width:0}.exbody strong{display:block}.exbody small{display:block;margin-top:4px;line-height:1.45}.exmeta{color:var(--a);font-size:13px;white-space:nowrap}
-.exvisual{width:160px;min-width:160px;height:112px;border-radius:10px;background:#1b2935;overflow:hidden;display:flex}.exvisual img{width:50%;height:100%;object-fit:cover}.exvisual .fallback{margin:auto;color:var(--m);font-size:12px}
+.exvisual{width:160px;min-width:160px;min-height:112px;border-radius:10px;background:#1b2935;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px}.demo-links a{display:block;color:var(--a);font-size:13px;text-decoration:none;background:#263543;padding:9px;border-radius:8px;text-align:center}.demo-links a:hover{filter:brightness(1.2)}
 .progress{height:8px;background:#26313d;border-radius:8px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--a);width:0}
 input[type=number],input[type=date]{background:#0e141c;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:10px;width:100%}
 table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--l);text-align:left}
 .note{padding:12px;border-left:3px solid var(--a);background:#12201c;border-radius:8px;font-size:13px}
 .day details{margin-top:10px}summary{cursor:pointer;padding:12px 0;color:var(--a);font-weight:bold}
 .link{color:var(--a);background:none;border:0;cursor:pointer}footer{text-align:center;color:var(--m);font-size:12px;padding:20px}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.exercise{flex-wrap:wrap}.exvisual{width:100%;height:170px}.exmeta{margin-left:auto}}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.exercise{flex-wrap:wrap}.exvisual{width:100%;min-height:120px}.exmeta{margin-left:auto}}
 </style></head>
 <body>
 <header><h1>HYBRID · GREEK AESTHETIC</h1><p>Gym + Calisthenics · Tăng cơ | V-shape · Upper chest · Broad shoulders · Strong back · Core & posture</p></header>
@@ -137,7 +137,7 @@ function resetChecks(prefix){Object.keys(state).filter(k=>k.startsWith(prefix+'_
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
 document.getElementById('days').innerHTML=days.map((d,i)=>'<div class="day"><h3>'+d[0]+'</h3><b>'+d[1]+'</b><p>'+d[2]+'</p></div>').join('');
 renderChecklist(document.getElementById('weekcheck'),days.map(d=>d[0]+' · '+d[1]),'week');
-function imageMarkup(ex){const label=ex[0].split(' — ')[0].split(' OR ')[0];const safe=label.replaceAll(' ','+');const base='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'+ex[3]+'/';return '<div class="exvisual"><img loading="lazy" src="'+base+'images/0.jpg" alt="'+label+' demo" onerror="this.onerror=null;this.src=\''+base+'0.jpg\';this.onerror=function(){this.style.display=\'none\';this.parentNode.innerHTML=\'<a class=fallback style=\"display:block;text-align:center;padding:20px;color:var(--a)\" href=https://www.google.com/search?tbm=isch&q='+safe+'+exercise+demonstration target=_blank rel=noopener>Không tải được ảnh · Bấm xem hình bài tập</a>\'}"></div>'}
+function imageMarkup(ex){const label=ex[0].split(' — ')[0].split(' OR ')[0];const q=encodeURIComponent(label+' exercise demonstration');return '<div class="exvisual demo-links"><a href="https://www.google.com/search?tbm=isch&q='+q+'" target="_blank" rel="noopener">🖼️ Xem hình minh họa</a><a href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener">▶️ Xem video hướng dẫn</a></div>'}
 const wc=document.getElementById('workoutContent');
 wc.innerHTML=workouts.map((day,di)=>'<details '+(di<2?'open':'')+'><summary>'+day.day+' · '+day.items.length+' items</summary>'+day.items.map((ex,i)=>{const id='exercise_'+di+'_'+i;return '<div class="exercise"><input type="checkbox" data-key="'+id+'" '+(state[id]?'checked':'')+'>'+imageMarkup(ex)+'<div class="exbody"><strong>'+ex[0]+'</strong><small>'+ex[2]+'</small></div><div class="exmeta">'+ex[1]+'</div></div>'}).join('')+'</details>').join('');
 wc.querySelectorAll('input').forEach(x=>x.onchange=()=>{state[x.dataset.key]=x.checked;save()});
