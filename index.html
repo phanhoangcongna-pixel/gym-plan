@@ -21,7 +21,19 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 .day details{margin-top:10px}summary{cursor:pointer;padding:12px 0;color:var(--a);font-weight:bold}
 .link{color:var(--a);background:none;border:0;cursor:pointer}footer{text-align:center;color:var(--m);font-size:12px;padding:20px}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.exercise{flex-wrap:wrap}.exvisual{width:100%;height:180px}.exmeta{margin-left:auto}}
-</style></head>
+</style><script>
+(function(){
+ try {
+  var nav=performance.getEntriesByType('navigation')[0];
+  if(nav && nav.type==='reload'){
+   history.scrollRestoration='manual';
+   window.addEventListener('load',function(){window.scrollTo(0,0);});
+   window.addEventListener('pageshow',function(){window.scrollTo(0,0);});
+  }
+ }catch(e){}
+})();
+</script>
+</head>
 <body>
 <header><h1>HYBRID · GREEK AESTHETIC</h1><p>Gym + Calisthenics · Tăng cơ | V-shape · Upper chest · Broad shoulders · Strong back · Core & posture</p></header>
 <main>
