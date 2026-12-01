@@ -35,7 +35,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 <button class="tab active" data-tab="week">Lịch tuần · Weekly</button><button class="tab" data-tab="workouts">Bài tập · Exercises</button><button class="tab" data-tab="food">Dinh dưỡng · Nutrition</button><button class="tab" data-tab="posture">Tư thế · Posture</button><button class="tab" data-tab="progress">Tiến độ · Progress</button>
 </nav>
 <section id="week" class="section active"><div class="panel"><h2>Lịch tập Hybrid · Weekly Schedule</h2><p class="muted">Tuần 1: mỗi bài gym 2 set nhẹ, chừa 3–4 reps. Tuần 2: 2 set, tăng reps/tạ từ từ. Từ tuần 3: dùng đủ số set ghi trong lịch.</p><div class="progress"><div id="weekbar"></div></div><div id="weekpercent" class="muted"></div><div class="grid" id="days"></div><h3>Checklist ngày tập · Weekly checklist</h3><div id="weekcheck"></div><button class="tab" onclick="resetChecks('week')">Đặt lại tuần · Reset week</button></div></section>
-<section id="workouts" class="section"><div class="panel"><h2>Chi tiết bài tập · Exercise Library</h2><p class="muted">Tên tiếng Việt + English · Set × reps. Hình minh họa từng bài ở ngay bên cạnh. Bấm vào từng ngày để mở/đóng bài tập.</p><div id="workoutContent"></div></div></section>
+<section id="workouts" class="section"><div class="panel"><h2>Chi tiết bài tập · Exercise Library</h2><p class="muted">Tên tiếng Việt + English · Set × reps · Hướng dẫn từng bước + link YouTube. Bấm ngày để mở/đóng bài tập.</p><div id="workoutContent"></div></div></section>
 <section id="food" class="section"><div class="panel"><h2>Dinh dưỡng tăng cơ · Lean Bulk Nutrition</h2><div class="grid">
 <div class="day"><h3>Calories · Năng lượng</h3><b>2,300–2,400 kcal/ngày</b><p>Ăn theo mẫu bên dưới; theo dõi cân trung bình 7 ngày.</p></div>
 <div class="day"><h3>Macros · Mục tiêu</h3><b>Protein 110–130g</b><p>Fat 60–75g/ngày; carb khoảng 290–330g, tùy tổng calorie.</p></div>
@@ -183,12 +183,11 @@ const summary=document.createElement('summary');summary.textContent=day[0]+' —
 day[2].forEach((ex,i)=>{
 const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--l)';
 const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!saved['exercise_'+di+'_'+i];cb.style.cssText='margin-top:5px;width:20px;height:20px';cb.addEventListener('change',()=>{saved['exercise_'+di+'_'+i]=cb.checked;try{localStorage.setItem('hybridGreekPlanV2',JSON.stringify(saved))}catch(e){}});
-const content=document.createElement('div');const visual=document.createElement('div');visual.style.cssText='width:100%;height:auto;min-height:180px;background:var(--p2);border-radius:12px;overflow:hidden;margin-bottom:10px;display:flex;align-items:center;justify-content:center';
-const img=document.createElement('img');img.alt=ex[0]+' demonstration';img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;max-height:420px;object-fit:contain';img.src='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'+ex[4]+'/0.jpg';img.onerror=()=>{img.onerror=null;img.src='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'+(ex[4]||'Pushups')+'/1.jpg'};visual.append(img);
+const content=document.createElement('div');content.style.cssText='min-width:0;width:100%';
 const title=document.createElement('div');title.style.cssText='font-weight:700;font-size:17px';title.textContent=ex[0];
 const meta=document.createElement('div');meta.style.cssText='color:var(--a);font-weight:600;margin:4px 0';meta.textContent=ex[1];
-const desc=document.createElement('div');desc.style.cssText='color:var(--muted);margin-top:4px';desc.textContent=ex[2];
-content.append(visual,title,meta,desc);
+const desc=document.createElement('div');desc.style.cssText='color:var(--m);margin-top:4px';desc.textContent=ex[2];
+content.append(title,meta,desc);
 const videoUrl=videoURLs[ex[3]];
 {const guides={
 'incline-dumbbell-press':['Chỉnh ghế dốc khoảng 30° và đặt hai tạ lên đùi để đưa vào vị trí.','Siết bả vai, bàn chân đặt vững; tạ ở hai bên ngực trên, cổ tay thẳng.','Đẩy tạ lên trên hơi hướng vào nhau nhưng không va tạ; hạ chậm về ngang ngực.','Tránh cong cổ tay, bật tạ, hoặc hạ quá sâu gây đau vai.'],
