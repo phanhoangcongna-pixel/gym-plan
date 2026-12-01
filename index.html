@@ -150,4 +150,18 @@ function renderLogs(){const body=byId('logs');body.innerHTML='';(state.logs||[])
 function clearLogs(){if(confirm('Xóa toàn bộ nhật ký?')){state.logs=[];save();renderLogs()}}
 updateWeek();renderLogs();
 </script>
-</body></html>
+<script>
+(function(){
+const days=[['Monday · Thứ 2','Upper A + Push-up','Ngực trên · xô · lưng giữa · vai · tay'],['Tuesday · Thứ 3','Lower A + Abs','Chân · đùi sau · bụng'],['Wednesday · Thứ 4','Calisthenics + Posture + Cardio','Kỹ năng xà · tư thế · đi bộ'],['Thursday · Thứ 5','Upper B + Dips','Lưng · ngực · vai · tay · dips'],['Friday · Thứ 6','Light Calisthenics + Posture','Calisthenics nhẹ · tư thế · đi bộ'],['Saturday · Thứ 7','Lower B + Abs','Đùi · mông · bắp chân · bụng'],['Sunday · Chủ nhật','Rest · Nghỉ','Phục hồi; đi bộ nhẹ nếu thích']];
+const $=id=>document.getElementById(id);
+let state={};try{state=JSON.parse(localStorage.getItem('hybridGreekPlanV2')||'{}')||{}}catch(e){}
+function save(){try{localStorage.setItem('hybridGreekPlanV2',JSON.stringify(state))}catch(e){}}
+const daysBox=$('days');if(daysBox&&!daysBox.children.length){daysBox.innerHTML=days.map(d=>'<div class="day"><h3>'+d[0]+'</h3><b>'+d[1]+'</b><p>'+d[2]+'</p></div>').join('')}
+const checkBox=$('weekcheck');if(checkBox&&!checkBox.children.length){days.forEach((d,i)=>{const row=document.createElement('div');row.className='task';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state['week_'+i];cb.addEventListener('change',()=>{state['week_'+i]=cb.checked;save();update()});const label=document.createElement('label');label.textContent=d[0]+' · '+d[1];row.append(cb,label);checkBox.append(row)})}
+function update(){const n=days.reduce((a,d,i)=>a+(state['week_'+i]?1:0),0);if($('weekbar'))$('weekbar').style.width=(n/7*100)+'%';if($('weekpercent'))$('weekpercent').textContent=n+'/7 ngày hoàn thành'}
+document.querySelectorAll('button[data-tab]').forEach(btn=>{btn.addEventListener('click',()=>{try{localStorage.setItem('hybridGreekPlanActiveTab',btn.dataset.tab)}catch(e){}})});
+let saved='week';try{saved=localStorage.getItem('hybridGreekPlanActiveTab')||'week'}catch(e){}
+const b=document.querySelector('button[data-tab="'+saved+'"]');if(b){document.querySelectorAll('.tab,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');if($(saved))$(saved).classList.add('active')}
+update();
+})();
+</script></body></html>
