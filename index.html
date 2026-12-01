@@ -37,18 +37,21 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 <section id="week" class="section active"><div class="panel"><h2>Lịch tập Hybrid · Weekly Schedule</h2><p class="muted">Tuần 1: mỗi bài gym 2 set nhẹ, chừa 3–4 reps. Tuần 2: 2 set, tăng reps/tạ từ từ. Từ tuần 3: dùng đủ số set ghi trong lịch.</p><div class="progress"><div id="weekbar"></div></div><div id="weekpercent" class="muted"></div><div class="grid" id="days"></div><h3>Checklist ngày tập · Weekly checklist</h3><div id="weekcheck"></div><button class="tab" onclick="resetChecks('week')">Đặt lại tuần · Reset week</button></div></section>
 <section id="workouts" class="section"><div class="panel"><h2>Chi tiết bài tập · Exercise Library</h2><p class="muted">Tên tiếng Việt + English · Set × reps. Hình minh họa từng bài ở ngay bên cạnh. Bấm vào từng ngày để mở/đóng bài tập.</p><div id="workoutContent"></div></div></section>
 <section id="food" class="section"><div class="panel"><h2>Dinh dưỡng tăng cơ · Lean Bulk Nutrition</h2><div class="grid">
-<div class="day"><h3>Calories · Năng lượng</h3><b>2,300–2,400 kcal/ngày</b><p>Điểm bắt đầu để theo dõi cân nặng, điều chỉnh theo trung bình 7 ngày</p></div>
-<div class="day"><h3>Macros · Dinh dưỡng</h3><b>Protein 110–130g</b><p>Fat 60–75g; carbs dùng phần calories còn lại</p></div>
-<div class="day"><h3>Weight gain · Tăng cân</h3><b>0.15–0.3 kg/tuần</b><p>Nếu cân trung bình không tăng trong 2 tuần, thêm 100–150 kcal/ngày</p></div>
-<div class="day"><h3>Supplements · Bổ sung</h3><b>Creatine 3–5g/ngày</b><p>Whey tùy chọn để đủ protein; không bắt buộc</p></div></div>
-<h3>Gợi ý bữa ăn · Meal template</h3>
-<div class="task"><div><b>Breakfast · Bữa sáng</b><br><small>Oats + milk + banana + Greek yogurt/Skyr + peanut butter</small></div></div>
-<div class="task"><div><b>Lunch · Bữa trưa</b><br><small>Rice/potatoes + chicken/beef + vegetables + olive oil</small></div></div>
-<div class="task"><div><b>Pre-workout · Trước tập</b><br><small>Bread + banana + yogurt hoặc milk</small></div></div>
-<div class="task"><div><b>Dinner · Bữa tối</b><br><small>Fish/chicken + rice/potatoes + vegetables</small></div></div>
-<div class="task"><div><b>Snack · Bữa phụ</b><br><small>Skyr/Magerquark + fruit; nuts nếu cần thêm calories</small></div></div>
-<div class="note">Khi tăng cân, ưu tiên tăng từ từ và theo dõi sức mạnh, vòng eo và cân nặng trung bình; không cần ép ăn quá mức.</div></div></section>
-<section id="posture" class="section"><div class="panel"><h2>Posture Routine · Routine chỉnh tư thế</h2><p class="muted">Làm vào thứ 4 và thứ 6; có thể thêm 5–10 phút nhẹ vào ngày khác. Khi làm nail, cứ 30–45 phút đứng dậy và đổi tư thế 1–2 phút.</p><div id="posturelist"></div><div class="note">Tập trung kiểm soát nhẹ nhàng, không cố ưỡn lưng hoặc kéo cổ quá mức. Nếu có đau kéo dài, tê/yếu hoặc đau lan, nên trao đổi với chuyên gia y tế/physio.</div></div></section>
+<div class="day"><h3>Calories · Năng lượng</h3><b>2,300–2,400 kcal/ngày</b><p>Ăn theo mẫu bên dưới; theo dõi cân trung bình 7 ngày.</p></div>
+<div class="day"><h3>Macros · Mục tiêu</h3><b>Protein 110–130g</b><p>Fat 60–75g/ngày; carb khoảng 290–330g, tùy tổng calorie.</p></div>
+<div class="day"><h3>Tốc độ tăng cân</h3><b>0.15–0.3 kg/tuần</b><p>Nếu cân trung bình không tăng 2 tuần liên tiếp: cộng 100–150 kcal/ngày.</p></div>
+<div class="day"><h3>Supplement · Bổ sung</h3><b>Creatine monohydrate 3–5g/ngày</b><p>Whey chỉ dùng nếu ăn chưa đủ protein; không bắt buộc.</p></div></div>
+<h3>Thực đơn mẫu 1 ngày · Portions cụ thể</h3>
+<div class="task"><div><b>1 · Breakfast — Bữa sáng</b><br><small>Oats 80g + sữa 250ml + chuối 1 quả + Skyr 150g + peanut butter 15g</small><br><small>~700 kcal · Protein ~38g</small></div></div>
+<div class="task"><div><b>2 · Lunch — Bữa trưa</b><br><small>Gạo khô 100g (nấu thành cơm) + chicken breast 150g (cân sống) + rau 200g + olive oil 10g</small><br><small>~700 kcal · Protein ~45g</small></div></div>
+<div class="task"><div><b>3 · Pre-workout — Trước tập (60–120 phút)</b><br><small>Bánh mì 100g + chuối 1 quả + sữa 200ml</small><br><small>~450 kcal · Protein ~15g</small></div></div>
+<div class="task"><div><b>4 · Dinner — Bữa tối</b><br><small>Khoai tây 350g + salmon 120g (hoặc chicken 150g) + rau 200g</small><br><small>~550 kcal · Protein ~30g</small></div></div>
+<div class="task"><div><b>5 · Snack — Bữa phụ (nếu thiếu calories/protein)</b><br><small>Magerquark/Skyr 150g + berries 100g + nuts 15g</small><br><small>~250 kcal · Protein ~20g</small></div></div>
+<h3>Thay món dễ áp dụng</h3>
+<div class="task"><div><b>Protein</b><br><small>Chicken ↔ turkey ↔ lean beef ↔ fish ↔ eggs ↔ tofu. Skyr/Magerquark đổi Greek yogurt hoặc whey khi tiện.</small></div></div>
+<div class="task"><div><b>Carbs</b><br><small>Rice ↔ pasta ↔ potatoes ↔ bread ↔ oats. Tăng/giảm khẩu phần theo cân nặng trung bình.</small></div></div>
+<div class="task"><div><b>Fat</b><br><small>Olive oil ↔ peanut butter ↔ nuts ↔ avocado. Dùng lượng vừa phải vì calories cao.</small></div></div>
+<div class="note"><b>Ghi chú:</b> Calories và macros chỉ là ước tính (nhãn thực phẩm và cách nấu có thể làm lệch số). Nếu ăn mẫu này khiến no quá, chia nhỏ thành 5 bữa. Mục tiêu là tăng cân từ từ, theo dõi sức mạnh, vòng eo và cân trung bình; không cần ép ăn.</div></div></section><section id="posture" class="section"><div class="panel"><h2>Posture Routine · Routine chỉnh tư thế</h2><p class="muted">Làm vào thứ 4 và thứ 6; có thể thêm 5–10 phút nhẹ vào ngày khác. Khi làm nail, cứ 30–45 phút đứng dậy và đổi tư thế 1–2 phút.</p><div id="posturelist"></div><div class="note">Tập trung kiểm soát nhẹ nhàng, không cố ưỡn lưng hoặc kéo cổ quá mức. Nếu có đau kéo dài, tê/yếu hoặc đau lan, nên trao đổi với chuyên gia y tế/physio.</div></div></section>
 <section id="progress" class="section"><div class="panel"><h2>Progress Log · Nhật ký tiến độ</h2><div class="grid"><div><label>Ngày · Date</label><input type="date" id="logdate"></div><div><label>Cân nặng · Weight (kg)</label><input type="number" step=".1" id="weight" placeholder="59.0"></div><div><label>Vòng eo · Waist (cm)</label><input type="number" step=".1" id="waist"></div><div style="align-self:end"><button class="btn" onclick="addLog()">Lưu dữ liệu · Save</button></div></div><div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Ngày</th><th>Cân nặng</th><th>Vòng eo</th><th></th></tr></thead><tbody id="logs"></tbody></table></div><button class="tab" onclick="clearLogs()">Xóa nhật ký · Clear logs</button></div></section>
 <footer>Checklist và nhật ký lưu trên trình duyệt này · Saved locally in this browser<br>Video demos: Free Exercise DB with Videos · MIT project · https://github.com/harshvishu/free-exercise-db-with-videos</footer>
 </main>
