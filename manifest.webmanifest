@@ -7,7 +7,7 @@
   "theme_color": "#0b0e13",
   "icons": [
     {
-      "src": "./gym-plans-icon.svg",
+      "src": "./gym-plans-icon.svg?v=5b7c2ec",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
