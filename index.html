@@ -178,7 +178,7 @@ host.dataset.fallbackRendered='1';
 const saved={};try{Object.assign(saved,JSON.parse(localStorage.getItem('hybridGreekPlanV2')||'{}'))}catch(e){}
 const root=document.createElement('div');root.className='fallback-exercise-library';
 days.forEach((day,di)=>{
-const details=document.createElement('details');details.open=di===0;details.className='fallback-day';
+const details=document.createElement('details');details.open=false;details.className='fallback-day';
 const summary=document.createElement('summary');summary.textContent=day[0]+' — '+day[1]+' · '+day[2].length+' items';details.append(summary);
 day[2].forEach((ex,i)=>{
 const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--l)';
