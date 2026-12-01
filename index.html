@@ -153,4 +153,14 @@ row.append(cb,content);details.append(row);
 host.append(root);
 })();
 
+</script><script>
+(function repairWeeklyUI(){
+const d=[['Monday · Thứ 2','Upper A + Push-up','Ngực trên · xô · lưng giữa · vai · tay'],['Tuesday · Thứ 3','Lower A + Abs','Chân · đùi sau · bụng'],['Wednesday · Thứ 4','Calisthenics + Posture + Cardio','Kỹ năng xà · tư thế · đi bộ'],['Thursday · Thứ 5','Upper B + Dips','Lưng · ngực · vai · tay · dips'],['Friday · Thứ 6','Light Calisthenics + Posture','Calisthenics nhẹ · tư thế · đi bộ'],['Saturday · Thứ 7','Lower B + Abs','Đùi · mông · bắp chân · bụng'],['Sunday · Chủ nhật','Rest · Nghỉ','Phục hồi; đi bộ nhẹ nếu thích']];
+const daysEl=document.getElementById('days'), checkEl=document.getElementById('weekcheck'), bar=document.getElementById('weekbar'), pct=document.getElementById('weekpercent'); if(!daysEl||!checkEl)return;
+daysEl.innerHTML=d.map(x=>'<div class="day"><h3>'+x[0]+'</h3><b>'+x[1]+'</b><p>'+x[2]+'</p></div>').join('');
+const key='hybridGreekPlanV2';let st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+checkEl.innerHTML=d.map((x,i)=>'<div class="task"><input type="checkbox" id="wcheck'+i+'" '+(st['week_'+i]?'checked':'')+'><label for="wcheck'+i+'">'+x[0]+' · '+x[1]+'</label></div>').join('');
+function upd(){let n=d.reduce((a,x,i)=>a+(document.getElementById('wcheck'+i).checked?1:0),0);if(bar)bar.style.width=(n/7*100)+'%';if(pct)pct.textContent=n+'/7 ngày hoàn thành'}
+d.forEach((x,i)=>document.getElementById('wcheck'+i).addEventListener('change',e=>{st['week_'+i]=e.target.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(err){}upd()}));upd();
+})();
 </script></body></html>
