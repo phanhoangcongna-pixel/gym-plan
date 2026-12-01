@@ -142,34 +142,38 @@ checkList(byId('weekcheck'),days.map(d=>d[0]+' · '+d[1]),'week');
 const exerciseImageIds={"incline-dumbbell-press":"Incline_Dumbbell_Press","lat-pulldown":"Wide-Grip_Lat_Pulldown","chest-supported-row":"Dumbbell_Incline_Row","dumbbell-lateral-raise":"Side_Lateral_Raise","reverse-fly":"Reverse_Flyes","biceps-curl":"Dumbbell_Bicep_Curl","triceps-pushdown":"Triceps_Pushdown","wrist-curl":"Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench","push-up":"Pushups","treadmill-walking":"Walking_Treadmill","leg-press":"Leg_Press","romanian-deadlift":"Romanian_Deadlift","leg-curl":"Seated_Leg_Curl","leg-extension":"Leg_Extensions","calf-raise":"Standing_Calf_Raises","cable-crunch":"Cable_Crunch","dead-bug":"Dead_Bug","dead-hang":"Pullups","scapular-pull-up":"Scapular_Pull-Up","negative-pull-up":"Pullups","chin-tuck":"Chin_To_Chest_Stretch","wall-slide":"Seated_Side_Lateral_Raise","thoracic-extension":"Cat_Stretch","band-pull-apart":"Band_Pull_Apart","doorway-chest-stretch":"Chest_And_Front_Of_Shoulder_Stretch","assisted-pull-up":"Band_Assisted_Pull-Up","seated-cable-row":"Seated_Cable_Rows","shoulder-press":"Dumbbell_Shoulder_Press","chest-press":"Leverage_Chest_Press","cable-lateral-raise":"Cable_Seated_Lateral_Raise","face-pull":"Face_Pull","reverse-curl":"Standing_Dumbbell_Reverse_Curl","assisted-dip":"Parallel_Bar_Dip","inverted-row":"Inverted_Row","goblet-squat":"Goblet_Squat","bulgarian-split-squat":"Split_Squat_with_Dumbbells","hip-thrust":"Barbell_Hip_Thrust","hanging-knee-raise":"Hanging_Leg_Raise","plank":"Plank"};
 const imageBackupIds={"incline-dumbbell-press":"Dumbbell_Bench_Press","lat-pulldown":"Pullups","chest-supported-row":"Seated_Cable_Rows","dumbbell-lateral-raise":"Cable_Seated_Lateral_Raise","reverse-fly":"Face_Pull","biceps-curl":"Dumbbell_Bicep_Curl","triceps-pushdown":"Triceps_Pushdown_-_Rope_Attachment","wrist-curl":"Cable_Wrist_Curl","push-up":"Pushups","treadmill-walking":"Walking_Treadmill","leg-press":"Smith_Machine_Leg_Press","romanian-deadlift":"Romanian_Deadlift","leg-curl":"Lying_Leg_Curls","leg-extension":"Leg_Extensions","calf-raise":"Standing_Calf_Raises","cable-crunch":"Cable_Crunch","dead-bug":"Dead_Bug","dead-hang":"Pullups","scapular-pull-up":"Scapular_Pull-Up","negative-pull-up":"Pullups","chin-tuck":"Chin_To_Chest_Stretch","wall-slide":"Seated_Side_Lateral_Raise","thoracic-extension":"Cat_Stretch","band-pull-apart":"Band_Pull_Apart","doorway-chest-stretch":"Chest_And_Front_Of_Shoulder_Stretch","assisted-pull-up":"Band_Assisted_Pull-Up","seated-cable-row":"Seated_One-arm_Cable_Pulley_Rows","shoulder-press":"Dumbbell_Shoulder_Press","chest-press":"Leverage_Chest_Press","cable-lateral-raise":"Cable_Seated_Lateral_Raise","face-pull":"Face_Pull","reverse-curl":"Standing_Dumbbell_Reverse_Curl","assisted-dip":"Parallel_Bar_Dip","inverted-row":"Inverted_Row","goblet-squat":"Goblet_Squat","bulgarian-split-squat":"Split_Squat_with_Dumbbells","hip-thrust":"Barbell_Hip_Thrust","hanging-knee-raise":"Hanging_Leg_Raise","plank":"Plank"};
 const library=byId('workoutContent');library.innerHTML='';
-workouts.forEach((day,di)=>{const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent=day.day+' · '+day.items.length+' items';details.append(summary);day.items.forEach((ex,i)=>{const row=document.createElement('div');row.className='exercise';const cb=document.createElement('input');cb.type='checkbox';const key='exercise_'+di+'_'+i;cb.checked=!!state[key];cb.addEventListener('change',()=>{state[key]=cb.checked;save()});const content=document.createElement('div');{const guides={
-'incline-dumbbell-press':['Chỉnh ghế dốc khoảng 30° và đặt hai tạ lên đùi để đưa vào vị trí.','Siết bả vai, bàn chân đặt vững; tạ ở hai bên ngực trên, cổ tay thẳng.','Đẩy tạ lên trên hơi hướng vào nhau nhưng không va tạ; hạ chậm về ngang ngực.','Tránh cong cổ tay, bật tạ, hoặc hạ quá sâu gây đau vai.'],
-'reverse-fly':['Chỉnh máy Reverse Pec Deck: tay cầm ngang vai; ngồi quay mặt vào đệm ngực.','Giữ ngực áp đệm, cổ trung tính, khuỷu hơi cong.','Mở hai tay ra sau theo cung ngang, siết vai sau; trả về chậm có kiểm soát.','Tránh nhún vai, giật người, hoặc kéo quá xa gây đau.'],
-'lat-pulldown':['Ngồi cố định đùi dưới đệm; nắm thanh rộng hơn vai vừa phải.','Nâng ngực nhẹ, nghiêng người rất ít, giữ thân ổn định.','Kéo khuỷu xuống về hai bên thân, thanh hướng ngực trên; trả lên từ từ.','Không kéo sau gáy, không giật người, không ngả lưng quá nhiều.'],
-'romanian-deadlift':['Đứng chắc, tạ sát đùi; gối mềm, lưng trung tính.','Đẩy hông ra sau, tạ trượt sát chân; chỉ xuống đến khi căng đùi sau.','Đẩy hông về trước để đứng lên, không ngửa lưng ở cuối.','Không biến thành squat, không làm cong lưng, không để tạ xa người.'],
-'leg-press':['Lưng và mông áp sát ghế; đặt chân khoảng ngang vai trên bàn đạp.','Mở khóa, hạ chậm đến biên độ thoải mái mà lưng/mông không cuộn khỏi tựa.','Đạp lên bằng cả bàn chân; không khóa gối cứng.','Không hạ quá sâu làm lưng cuộn, không khóa gối mạnh.'],
-'leg-curl':['Chỉnh trục máy gần khớp gối; đệm đặt ngay trên gót/cẳng chân.','Giữ hông trên ghế, cuốn gót về phía mông.','Siết đùi sau ngắn rồi duỗi chậm, không thả rơi tạ.','Không nhấc hông hoặc giật mạnh.'],
-'leg-extension':['Chỉnh trục máy ngang khớp gối; đệm ở phần trước cẳng chân.','Ngồi chắc, duỗi gối nâng đệm lên có kiểm soát.','Dừng trước khi khóa gối mạnh; hạ chậm.','Không đá bật tạ hoặc dùng đà.'],
-'cable-crunch':['Quỳ trước cáp, giữ dây cạnh đầu; hông cố định.','Cuộn rib cage về phía xương chậu, bụng siết.','Trở lên chậm, giữ lực bụng; không kéo bằng tay.','Không ngồi lùi/đẩy hông để biến thành kéo cáp.'],
-'push-up':['Đặt tay dưới hoặc hơi rộng vai; thân tạo đường thẳng đầu–hông–gót.','Siết bụng và mông; hạ ngực giữa hai tay, khuỷu khoảng 30–45°.','Đẩy sàn lên, giữ thân thẳng suốt rep.','Không võng lưng, không chúc đầu, không xoè khuỷu 90°.'],
-'dead-bug':['Nằm ngửa, tay hướng lên; hông và gối khoảng 90°.','Ép nhẹ lưng dưới xuống sàn, thở ra và duỗi tay/chân đối bên.','Chỉ duỗi xa đến khi lưng vẫn ổn định; đổi bên.','Nếu lưng dưới nhấc lên, rút ngắn biên độ.'],
-'wall-slide':['Đứng tựa tường, ribs không flare; khuỷu/cẳng tay ở vị trí thoải mái.','Trượt tay lên tường từ từ, giữ cổ dài và vai không nhún.','Trượt xuống có kiểm soát, giữ lưng/khung sườn ổn định.','Không cố ép tay lên cao khi đau hoặc cong lưng.'],
-'chin-tuck':['Ngồi/đứng thẳng, mắt nhìn ngang.','Kéo cằm nhẹ về sau như tạo cằm đôi; không cúi đầu.','Giữ vài giây rồi thả nhẹ, lặp chậm.','Không ngẩng/cúi cổ mạnh.'],
-'hip-thrust':['Tựa phần lưng trên vào ghế, tạ đặt an toàn ở hông; chân chắc.','Hạ hông có kiểm soát, giữ cằm hơi thu và rib cage ổn định.','Đẩy hông lên bằng mông, dừng khi thân gần ngang; không ưỡn lưng.','Không hyperextend lưng ở đỉnh.'],
-'plank':['Chống khuỷu dưới vai, chân duỗi; thân thẳng.','Siết bụng và mông, thở đều; giữ đầu trung tính.','Dừng khi hông bắt đầu võng hoặc nâng quá cao.','Không nín thở hoặc võng lưng.']
-};
-const steps=guides[ex[3]]||['Đặt tư thế theo ảnh và chỉnh dụng cụ chắc chắn.','Thực hiện chậm, kiểm soát; ưu tiên biên độ không đau.','Trả về vị trí đầu chậm, giữ tư thế ổn định.','Tránh giật đà, đau khớp, hoặc mất tư thế.'];
-const guide=document.createElement('div');guide.style.cssText='margin:12px 0;padding:12px;border:1px solid var(--l);border-radius:12px;background:var(--card,transparent)';
-const heading=document.createElement('div');heading.textContent='Hướng dẫn từng bước · Step-by-step';heading.style.cssText='font-weight:700;margin-bottom:8px';guide.append(heading);
-steps.forEach((s,j)=>{const item=document.createElement('div');item.style.cssText='display:flex;gap:9px;margin:8px 0;align-items:flex-start';const n=document.createElement('div');n.textContent=String(j+1);n.style.cssText='flex:none;width:24px;height:24px;border-radius:50%;background:var(--a);color:#07120d;display:flex;align-items:center;justify-content:center;font-weight:700';const txt=document.createElement('div');txt.textContent=s;txt.style.cssText='font-size:14px;line-height:1.45';item.append(n,txt);guide.append(item)});
-content.append(guide);
-const ytSearch=document.createElement('a');ytSearch.href='https://www.youtube.com/results?search_query='+encodeURIComponent(ex[0]+' exercise tutorial proper form');ytSearch.target='_blank';ytSearch.rel='noopener noreferrer';ytSearch.textContent='Tìm video hướng dẫn trên YouTube';ytSearch.style.cssText='display:block;color:var(--a);margin:8px 0 12px;text-decoration:underline';content.append(ytSearch);
-
-}
-row.append(cb,content);details.append(row);
-});root.append(details);
+workouts.forEach((day,di)=>{
+ const details=document.createElement('details');
+ const summary=document.createElement('summary');summary.textContent=day.day+' · '+day.items.length+' items';details.append(summary);
+ day.items.forEach((ex,i)=>{
+  const row=document.createElement('div');row.className='exercise';
+  const cb=document.createElement('input');cb.type='checkbox';const key='exercise_'+di+'_'+i;cb.checked=!!state[key];cb.addEventListener('change',()=>{state[key]=cb.checked;save()});
+  const content=document.createElement('div');content.className='exercise-content';
+  const name=document.createElement('h3');name.textContent=ex[0];content.append(name);
+  const prescription=document.createElement('strong');prescription.textContent=ex[1];content.append(prescription);
+  const note=document.createElement('p');note.textContent=ex[2];content.append(note);
+  const guides={
+  'incline-dumbbell-press':['Chỉnh ghế dốc khoảng 30° và đưa tạ vào vị trí an toàn.','Siết bả vai, chân đặt vững; tạ ở hai bên ngực trên.','Đẩy lên có kiểm soát, hạ chậm về ngang ngực.','Không cong cổ tay hoặc hạ sâu gây đau vai.'],
+  'reverse-fly':['Chỉnh Reverse Pec Deck và ngồi quay mặt vào đệm ngực.','Ngực áp đệm, cổ trung tính, khuỷu hơi cong.','Mở tay ngang ra sau, siết vai sau; trả chậm.','Không nhún vai hay giật người.'],
+  'lat-pulldown':['Cố định đùi dưới đệm, nắm thanh rộng vừa phải.','Nâng ngực nhẹ, thân ổn định.','Kéo khuỷu xuống, thanh về ngực trên; trả từ từ.','Không kéo sau gáy hoặc giật người.'],
+  'romanian-deadlift':['Đứng chắc, gối mềm, tạ sát đùi.','Đẩy hông ra sau, giữ lưng trung tính.','Đẩy hông về trước để đứng lên.','Không squat quá sâu hoặc cong lưng.'],
+  'leg-press':['Lưng/mông áp ghế, chân ngang vai trên bàn đạp.','Hạ chậm trong biên độ không cuộn lưng.','Đạp lên bằng cả bàn chân.','Không khóa gối mạnh.'],
+  'leg-curl':['Chỉnh trục máy gần gối, đệm ở cẳng chân.','Cuốn gót về phía mông.','Duỗi chậm, giữ lực.','Không nhấc hông hoặc giật.'],
+  'leg-extension':['Chỉnh trục máy ngang khớp gối.','Duỗi gối nâng đệm có kiểm soát.','Hạ chậm, không khóa gối mạnh.','Không đá bật tạ.'],
+  'cable-crunch':['Quỳ trước cáp, giữ dây cạnh đầu.','Cuộn thân về phía xương chậu, siết bụng.','Trở lên chậm.','Không kéo bằng tay hoặc đẩy hông.'],
+  'push-up':['Tay dưới/hơi rộng vai, thân thẳng.','Siết bụng, hạ ngực; khuỷu 30–45°.','Đẩy sàn lên, thân vẫn thẳng.','Không võng lưng/xoè khuỷu quá rộng.'],
+  'dead-bug':['Nằm ngửa, hông/gối 90°, tay hướng lên.','Giữ lưng dưới ổn định, duỗi tay/chân đối bên.','Đổi bên, thở đều.','Rút ngắn biên độ nếu lưng nhấc.'],
+  'wall-slide':['Đứng tựa tường, giữ sườn không bật.','Trượt tay lên từ từ, cổ dài.','Trượt xuống có kiểm soát.','Không ép biên độ khi đau.'],
+  'chin-tuck':['Ngồi/đứng thẳng, mắt nhìn ngang.','Kéo cằm nhẹ ra sau, không cúi đầu.','Giữ 3–5 giây rồi thả.','Không ngửa/cúi cổ mạnh.'],
+  'hip-thrust':['Tựa lưng trên vào ghế, chân chắc.','Hạ hông có kiểm soát.','Đẩy hông lên bằng mông, không ưỡn lưng.','Không hyperextend ở đỉnh.'],
+  'plank':['Chống khuỷu dưới vai, thân thẳng.','Siết bụng/mông, thở đều.','Dừng khi hông mất vị trí.','Không nín thở hoặc võng lưng.']
+  };
+  const steps=guides[ex[3]]||['Đặt tư thế và dụng cụ chắc chắn.','Thực hiện chậm, kiểm soát.','Trả về vị trí đầu chậm.','Tránh giật đà và đau khớp.'];
+  const guide=document.createElement('div');guide.className='step-guide';const hd=document.createElement('b');hd.textContent='Hướng dẫn từng bước';guide.append(hd);
+  steps.forEach((s,j)=>{const p=document.createElement('p');p.textContent=(j+1)+'. '+s;guide.append(p)});content.append(guide);
+  const link=document.createElement('a');link.href='https://www.youtube.com/results?search_query='+encodeURIComponent(ex[0]+' exercise tutorial proper form');link.target='_blank';link.rel='noopener noreferrer';link.textContent='Tìm video hướng dẫn trên YouTube';link.className='youtube-link';content.append(link);
+  row.append(cb,content);details.append(row);
+ });
+ library.append(details);
 });
-host.append(root);
-})();
-
 </script></body></html>
