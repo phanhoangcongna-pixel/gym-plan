@@ -129,8 +129,8 @@ const workouts=[
 {day:'Sunday · Chủ nhật — Rest',items:[['Easy Walk — Đi bộ thư giãn','20–30 phút tùy thích','Nghỉ ngơi và phục hồi; không bắt buộc','treadmill-walking']]}
 ];
 const postureItems=['Chin Tuck — Thu cằm · 2 × 10','Wall Slide — Trượt tay trên tường · 2 × 12','Thoracic Extension — Duỗi lưng ngực · 2 × 10','Band Pull-apart — Kéo dây mở tay · 2 × 15–20','Doorway Chest Stretch — Giãn ngực khung cửa · 2 × 30 giây'];
-const storageKey='hybridGreekPlanV2';let state=JSON.parse(localStorage.getItem(storageKey)||'{}');
-function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
+const storageKey='hybridGreekPlanV2';let state={};try{state=JSON.parse(window.localStorage.getItem(storageKey)||'{}')||{}}catch(e){state={}}
+function save(){try{window.localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){/* storage unavailable: keep current session state */}}
 function updateWeek(){const n=days.filter((d,i)=>state['week_'+i]).length;document.getElementById('weekbar').style.width=(n/7*100)+'%';document.getElementById('weekpercent').textContent=n+'/7 ngày hoàn thành'}
 function renderChecklist(el,items,prefix){el.innerHTML=items.map((v,i)=>'<div class="task"><input type="checkbox" data-key="'+prefix+'_'+i+'" '+(state[prefix+'_'+i]?'checked':'')+'><label>'+v+'</label></div>').join('');el.querySelectorAll('input').forEach(x=>x.onchange=()=>{state[x.dataset.key]=x.checked;save();updateWeek()})}
 function resetChecks(prefix){Object.keys(state).filter(k=>k.startsWith(prefix+'_')).forEach(k=>delete state[k]);save();location.reload()}
