@@ -46,9 +46,17 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 <div class="stat"><strong>0.15–0.3 kg</strong><span>Tăng cân/tuần · Weekly gain target</span></div>
 </div>
 <nav>
-<button class="tab active" data-tab="week">Lịch tuần · Weekly</button><button class="tab" data-tab="workouts">Bài tập · Exercises</button><button class="tab" data-tab="food">Dinh dưỡng · Nutrition</button><button class="tab" data-tab="posture">Tư thế · Posture</button><button class="tab" data-tab="progress">Tiến độ · Progress</button>
+<button class="tab active" data-tab="week">Lịch tuần · Weekly</button><button class="tab" data-tab="workouts">Bài tập · Exercises</button><button class="tab" data-tab="warmup">Khởi động · Warm-up</button><button class="tab" data-tab="food">Dinh dưỡng · Nutrition</button><button class="tab" data-tab="posture">Tư thế · Posture</button><button class="tab" data-tab="progress">Tiến độ · Progress</button>
 </nav>
 <section id="week" class="section active"><div class="panel"><h2>Lịch tập Hybrid · Weekly Schedule</h2><p class="muted">Tuần 1: mỗi bài gym 2 set nhẹ, chừa 3–4 reps. Tuần 2: 2 set, tăng reps/tạ từ từ. Từ tuần 3: dùng đủ số set ghi trong lịch.</p><div class="progress"><div id="weekbar"></div></div><div id="weekpercent" class="muted"></div><div class="grid" id="days"></div><h3>Checklist ngày tập · Weekly checklist</h3><div id="weekcheck"></div><button class="tab" onclick="resetChecks('week')">Đặt lại tuần · Reset week</button></div></section>
+
+<section id="warmup" class="section">
+  <div class="panel">
+    <h2>Warm-up · Khởi động theo từng buổi</h2>
+    <p class="muted">Làm nóng nhẹ 6–10 phút trước bài chính. Chuyển động có kiểm soát, không tập đến mỏi; sau đó làm 1–3 hiệp tăng dần mức tạ cho bài nặng đầu tiên.</p>
+    <div id="warmupContent"></div>
+  </div>
+</section>
 <section id="workouts" class="section"><div class="panel"><h2>Chi tiết bài tập · Exercise Library</h2><p class="muted">Tên tiếng Việt + English · Set × reps · Link YouTube hướng dẫn. Bấm ngày để mở/đóng bài tập.</p><div id="workoutContent"></div></div></section>
 <section id="food" class="section"><div class="panel"><h2>Dinh dưỡng tăng cơ · Lean Bulk Nutrition</h2><div class="grid">
 <div class="day"><h3>Calories · Năng lượng</h3><b>2,300–2,400 kcal/ngày</b><p>Ăn theo mẫu bên dưới; theo dõi cân trung bình 7 ngày.</p></div>
@@ -145,6 +153,72 @@ const workouts=[
 ]},
 {day:'Sunday · Chủ nhật — Rest',items:[['Easy Walk — Đi bộ thư giãn','20–30 phút tùy thích','Nghỉ ngơi và phục hồi; không bắt buộc','treadmill-walking']]}
 ];
+
+const warmups=[
+{day:'Monday · Thứ 2 — Upper A',duration:'8–10 phút',items:[
+['Đi bộ máy nhẹ','3 phút','Tốc độ dễ chịu, làm nóng toàn thân'],
+['Arm Circles — Xoay tay','15 vòng mỗi chiều','Xoay trong biên độ thoải mái'],
+['Band Pull-apart — Kéo dây mở tay','2 × 12','Dùng dây nhẹ, giữ vai hạ'],
+['Scapular Push-up — Chống đẩy bả vai','1 × 10','Giữ khuỷu thẳng, chỉ di chuyển bả vai']]},
+{day:'Tuesday · Thứ 3 — Lower A + Abs',duration:'8–10 phút',items:[
+['Đi bộ máy nhẹ','3 phút','Làm nóng chân và toàn thân'],
+['Hip Circles — Xoay hông','10 vòng mỗi chiều','Chuyển động nhẹ nhàng'],
+['Bodyweight Squat — Squat không tạ','2 × 10','Giữ gót chân chạm sàn'],
+['Glute Bridge — Nâng hông','1 × 12','Siết mông nhẹ ở đỉnh'],
+['Leg Swings — Đá chân trước–sau','10 lần mỗi chân','Giữ thân ổn định'],
+['Ankle Rocks — Di động cổ chân','10 lần mỗi bên','Đưa gối về trước, gót chân không nhấc']]},
+{day:'Wednesday · Thứ 4 — Calisthenics + Posture',duration:'8–10 phút',items:[
+['Đi bộ máy nhẹ','3 phút','Tăng nhiệt cơ thể'],
+['Arm Circles — Xoay tay','15 vòng mỗi chiều','Không xoay quá biên độ thoải mái'],
+['Wrist Circles — Xoay cổ tay','15 vòng mỗi chiều','Chuẩn bị cổ tay cho xà'],
+['Scapular Pull-up — Nhún bả vai','1 × 6–8','Chỉ làm nếu treo xà thoải mái; không đau vai'],
+['Band Pull-apart — Kéo dây mở tay','1 × 15','Dùng dây nhẹ']]},
+{day:'Thursday · Thứ 5 — Upper B + Dips',duration:'8–10 phút',items:[
+['Đi bộ máy nhẹ','3 phút','Làm nóng toàn thân'],
+['Arm Circles — Xoay tay','15 vòng mỗi chiều','Vai thả lỏng'],
+['Band External Rotation — Xoay vai ngoài với dây','2 × 12','Khuỷu sát thân, dây nhẹ'],
+['Scapular Push-up — Chống đẩy bả vai','1 × 10','Không võng lưng'],
+['Light Band Face Pull — Kéo dây về mặt nhẹ','1 × 12','Kéo nhẹ về ngang mặt']]},
+{day:'Friday · Thứ 6 — Light Calisthenics + Posture',duration:'6–8 phút',items:[
+['Đi bộ nhẹ','3 phút','Giữ nhịp thoải mái'],
+['Wrist Circles — Xoay cổ tay','15 vòng mỗi chiều','Chuẩn bị cho chống đẩy/kéo người'],
+['Shoulder Rolls — Xoay vai','15 vòng mỗi chiều','Không nhún vai quá mạnh'],
+['Cat-Cow — Mèo bò','10 lần','Di chuyển nhẹ qua lưng trên'],
+['Wall Slide — Trượt tay trên tường','1 × 10','Không ưỡn lưng']]},
+{day:'Saturday · Thứ 7 — Lower B + Abs',duration:'8–10 phút',items:[
+['Đi bộ máy nhẹ','3 phút','Làm nóng chân'],
+['Hip Circles — Xoay hông','10 vòng mỗi chiều','Giữ thân thẳng'],
+['Bodyweight Squat — Squat không tạ','2 × 12','Chỉ xuống sâu trong biên độ thoải mái'],
+['Glute Bridge — Nâng hông','1 × 15','Siết mông nhẹ'],
+['Cat-Cow — Mèo bò','10 lần','Di chuyển nhẹ nhàng']]},
+{day:'Sunday · Chủ nhật — Nghỉ',duration:'Không bắt buộc',items:[
+['Đi bộ thư giãn','Tùy chọn 5–10 phút','Chỉ vận động nhẹ nếu thích; không cần buổi khởi động riêng']]}
+];
+const warmHost=byId('warmupContent');
+if(warmHost){
+ warmHost.innerHTML='';
+ warmups.forEach((day,di)=>{
+  const details=document.createElement('details');
+  details.className='day';
+  details.open=di===0;
+  const summary=document.createElement('summary');
+  summary.textContent=day.day+' · '+day.duration;
+  details.append(summary);
+  day.items.forEach((it,i)=>{
+   const row=document.createElement('div');row.className='exercise';
+   const cb=document.createElement('input');cb.type='checkbox';
+   const key='warmup_'+di+'_'+i;cb.checked=!!state[key];
+   cb.addEventListener('change',()=>{state[key]=cb.checked;save()});
+   const body=document.createElement('div');body.className='exbody';
+   const title=document.createElement('strong');title.textContent=it[0];
+   const desc=document.createElement('small');desc.textContent=it[2];
+   const meta=document.createElement('div');meta.className='exmeta';meta.textContent=it[1];
+   body.append(title,desc,meta);row.append(cb,body);details.append(row);
+  });
+  warmHost.append(details);
+ });
+}
+
 const postureItems=['Chin Tuck — Thu cằm · 2 × 10','Wall Slide — Trượt tay trên tường · 2 × 12','Thoracic Extension — Duỗi lưng ngực · 2 × 10','Band Pull-apart — Kéo dây mở tay · 2 × 15–20','Doorway Chest Stretch — Giãn ngực khung cửa · 2 × 30 giây'];
 const storageKey='hybridGreekPlanV2';let state={};
 try{state=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){}
