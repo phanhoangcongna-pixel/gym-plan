@@ -46,17 +46,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px so
 <div class="stat"><strong>0.15–0.3 kg</strong><span>Tăng cân/tuần · Weekly gain target</span></div>
 </div>
 <nav>
-<button class="tab active" data-tab="week">Lịch tuần · Weekly</button><button class="tab" data-tab="workouts">Bài tập · Exercises</button><button class="tab" data-tab="warmup">Khởi động · Warm-up</button><button class="tab" data-tab="food">Dinh dưỡng · Nutrition</button><button class="tab" data-tab="posture">Tư thế · Posture</button><button class="tab" data-tab="progress">Tiến độ · Progress</button>
+<button class="tab active" data-tab="week">Lịch tuần · Weekly</button><button class="tab" data-tab="workouts">Bài tập · Exercises</button><button class="tab" data-tab="food">Dinh dưỡng · Nutrition</button><button class="tab" data-tab="posture">Tư thế · Posture</button><button class="tab" data-tab="progress">Tiến độ · Progress</button>
 </nav>
 <section id="week" class="section active"><div class="panel"><h2>Lịch tập Hybrid · Weekly Schedule</h2><p class="muted">Tuần 1: mỗi bài gym 2 set nhẹ, chừa 3–4 reps. Tuần 2: 2 set, tăng reps/tạ từ từ. Từ tuần 3: dùng đủ số set ghi trong lịch.</p><div class="progress"><div id="weekbar"></div></div><div id="weekpercent" class="muted"></div><div class="grid" id="days"></div><h3>Checklist ngày tập · Weekly checklist</h3><div id="weekcheck"></div><button class="tab" onclick="resetChecks('week')">Đặt lại tuần · Reset week</button></div></section>
 
-<section id="warmup" class="section">
-  <div class="panel">
-    <h2>Warm-up · Khởi động theo từng buổi</h2>
-    <p class="muted">Làm nóng nhẹ 6–10 phút trước bài chính. Chuyển động có kiểm soát, không tập đến mỏi; sau đó làm 1–3 hiệp tăng dần mức tạ cho bài nặng đầu tiên.</p>
-    <div id="warmupContent"></div>
-  </div>
-</section>
 <section id="workouts" class="section"><div class="panel"><h2>Chi tiết bài tập · Exercise Library</h2><p class="muted">Tên tiếng Việt + English · Set × reps · Link YouTube hướng dẫn. Bấm ngày để mở/đóng bài tập.</p><div id="workoutContent"></div></div></section>
 <section id="food" class="section"><div class="panel"><h2>Dinh dưỡng tăng cơ · Lean Bulk Nutrition</h2><div class="grid">
 <div class="day"><h3>Calories · Năng lượng</h3><b>2,300–2,400 kcal/ngày</b><p>Ăn theo mẫu bên dưới; theo dõi cân trung bình 7 ngày.</p></div>
@@ -194,31 +187,6 @@ const warmups=[
 {day:'Sunday · Chủ nhật — Nghỉ',duration:'Không bắt buộc',items:[
 ['Đi bộ thư giãn','Tùy chọn 5–10 phút','Chỉ vận động nhẹ nếu thích; không cần buổi khởi động riêng']]}
 ];
-const warmHost=byId('warmupContent');
-if(warmHost){
- warmHost.innerHTML='';
- warmups.forEach((day,di)=>{
-  const details=document.createElement('details');
-  details.className='day';
-  details.open=di===0;
-  const summary=document.createElement('summary');
-  summary.textContent=day.day+' · '+day.duration;
-  details.append(summary);
-  day.items.forEach((it,i)=>{
-   const row=document.createElement('div');row.className='exercise';
-   const cb=document.createElement('input');cb.type='checkbox';
-   const key='warmup_'+di+'_'+i;cb.checked=!!state[key];
-   cb.addEventListener('change',()=>{state[key]=cb.checked;save()});
-   const body=document.createElement('div');body.className='exbody';
-   const title=document.createElement('strong');title.textContent=it[0];
-   const desc=document.createElement('small');desc.textContent=it[2];
-   const meta=document.createElement('div');meta.className='exmeta';meta.textContent=it[1];
-   body.append(title,desc,meta);row.append(cb,body);details.append(row);
-  });
-  warmHost.append(details);
- });
-}
-
 const postureItems=['Chin Tuck — Thu cằm · 2 × 10','Wall Slide — Trượt tay trên tường · 2 × 12','Thoracic Extension — Duỗi lưng ngực · 2 × 10','Band Pull-apart — Kéo dây mở tay · 2 × 15–20','Doorway Chest Stretch — Giãn ngực khung cửa · 2 × 30 giây'];
 const storageKey='hybridGreekPlanV2';let state={};
 try{state=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(e){}
@@ -234,7 +202,9 @@ const exerciseImageIds={"incline-dumbbell-press":"Incline_Dumbbell_Press","lat-p
 const imageBackupIds={"incline-dumbbell-press":"Dumbbell_Bench_Press","lat-pulldown":"Pullups","chest-supported-row":"Seated_Cable_Rows","dumbbell-lateral-raise":"Cable_Seated_Lateral_Raise","reverse-fly":"Face_Pull","biceps-curl":"Dumbbell_Bicep_Curl","triceps-pushdown":"Triceps_Pushdown_-_Rope_Attachment","wrist-curl":"Cable_Wrist_Curl","push-up":"Pushups","treadmill-walking":"Walking_Treadmill","leg-press":"Smith_Machine_Leg_Press","romanian-deadlift":"Romanian_Deadlift","leg-curl":"Lying_Leg_Curls","leg-extension":"Leg_Extensions","calf-raise":"Standing_Calf_Raises","cable-crunch":"Cable_Crunch","dead-bug":"Dead_Bug","dead-hang":"Pullups","scapular-pull-up":"Scapular_Pull-Up","negative-pull-up":"Pullups","chin-tuck":"Chin_To_Chest_Stretch","wall-slide":"Seated_Side_Lateral_Raise","thoracic-extension":"Cat_Stretch","band-pull-apart":"Band_Pull_Apart","doorway-chest-stretch":"Chest_And_Front_Of_Shoulder_Stretch","assisted-pull-up":"Band_Assisted_Pull-Up","seated-cable-row":"Seated_One-arm_Cable_Pulley_Rows","shoulder-press":"Dumbbell_Shoulder_Press","chest-press":"Leverage_Chest_Press","cable-lateral-raise":"Cable_Seated_Lateral_Raise","face-pull":"Face_Pull","reverse-curl":"Standing_Dumbbell_Reverse_Curl","assisted-dip":"Parallel_Bar_Dip","inverted-row":"Inverted_Row","goblet-squat":"Goblet_Squat","bulgarian-split-squat":"Split_Squat_with_Dumbbells","hip-thrust":"Barbell_Hip_Thrust","hanging-knee-raise":"Hanging_Leg_Raise","plank":"Plank"};
 const userMedia={'incline-dumbbell-press':{image:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MgZzflsqWxrW5g4b9t9eRpoYnN/d6bbdf27-4551-44da-bdf3-d6a0ef789d52.jpg'}};
 const library=byId('workoutContent');library.innerHTML='';
-workouts.forEach((day,di)=>{const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent=day.day+' · '+day.items.length+' items';details.append(summary);day.items.forEach((ex,i)=>{const row=document.createElement('div');row.className='exercise';const cb=document.createElement('input');cb.type='checkbox';const key='exercise_'+di+'_'+i;cb.checked=!!state[key];cb.addEventListener('change',()=>{state[key]=cb.checked;save()});const body=document.createElement('div');body.className='exbody';const media=userMedia[ex[3]];if(media&&media.image){const pic=document.createElement('img');pic.src=media.image;pic.alt=ex[0];pic.loading='eager';pic.style.cssText='display:block;width:100%;max-height:300px;object-fit:contain;background:var(--p2);border-radius:12px;margin:0 0 12px';body.append(pic)}const title=document.createElement('strong');title.textContent=ex[0];const desc=document.createElement('small');desc.textContent=ex[2];const meta=document.createElement('div');meta.className='exmeta';meta.textContent=ex[1];const yt=document.createElement('a');yt.href='https://www.youtube.com/results?search_query='+encodeURIComponent(ex[0]+' correct form tutorial');yt.target='_blank';yt.rel='noopener';yt.textContent='▶ Tìm video đúng bài trên YouTube';yt.style.cssText='display:inline-block;margin-top:8px;color:var(--a);font-weight:600';body.append(title,desc,meta,yt);row.append(cb,body);details.append(row)});library.append(details)});
+workouts.forEach((day,di)=>{const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent=day.day+' · '+day.items.length+' items';details.append(summary);
+const warm=warmups[di];if(warm){const block=document.createElement('div');block.className='day';block.style.margin='12px 0';const heading=document.createElement('h3');heading.textContent='🔥 Khởi động · Warm-up ('+warm.duration+')';block.append(heading);const hint=document.createElement('small');hint.textContent='Thực hiện trước bài chính, nhẹ nhàng và không tập đến mỏi.';block.append(hint);warm.items.forEach((it,wi)=>{const row=document.createElement('div');row.className='exercise';const cb=document.createElement('input');cb.type='checkbox';const key='warmup_'+di+'_'+wi;cb.checked=!!state[key];cb.addEventListener('change',()=>{state[key]=cb.checked;save()});const body=document.createElement('div');body.className='exbody';const title=document.createElement('strong');title.textContent=it[0];const desc=document.createElement('small');desc.textContent=it[2];const meta=document.createElement('div');meta.className='exmeta';meta.textContent=it[1];body.append(title,desc,meta);row.append(cb,body);block.append(row)});details.append(block);}
+day.items.forEach((ex,i)=>{const row=document.createElement('div');row.className='exercise';const cb=document.createElement('input');cb.type='checkbox';const key='exercise_'+di+'_'+i;cb.checked=!!state[key];cb.addEventListener('change',()=>{state[key]=cb.checked;save()});const body=document.createElement('div');body.className='exbody';const media=userMedia[ex[3]];if(media&&media.image){const pic=document.createElement('img');pic.src=media.image;pic.alt=ex[0];pic.loading='eager';pic.style.cssText='display:block;width:100%;max-height:300px;object-fit:contain;background:var(--p2);border-radius:12px;margin:0 0 12px';body.append(pic)}const title=document.createElement('strong');title.textContent=ex[0];const desc=document.createElement('small');desc.textContent=ex[2];const meta=document.createElement('div');meta.className='exmeta';meta.textContent=ex[1];const yt=document.createElement('a');yt.href='https://www.youtube.com/results?search_query='+encodeURIComponent(ex[0]+' correct form tutorial');yt.target='_blank';yt.rel='noopener';yt.textContent='▶ Tìm video đúng bài trên YouTube';yt.style.cssText='display:inline-block;margin-top:8px;color:var(--a);font-weight:600';body.append(title,desc,meta,yt);row.append(cb,body);details.append(row)});library.append(details)});
 checkList(byId('posturelist'),postureItems,'posture');
 byId('logdate').value=new Date().toISOString().slice(0,10);
 function addLog(){const date=byId('logdate').value,w=byId('weight').value,wa=byId('waist').value;if(!date||!w){alert('Nhập ngày và cân nặng nhé');return}state.logs=state.logs||[];state.logs.push({date,w,wa});save();renderLogs();byId('weight').value='';byId('waist').value=''}
