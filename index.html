@@ -266,4 +266,75 @@ row.append(cb,content);details.append(row);
 host.append(root);
 })();
 
-</script></body></html>
+</script>
+<style>
+#gymMusic{position:fixed;right:14px;bottom:14px;z-index:9999;width:min(340px,calc(100vw - 28px));background:#141a22;border:1px solid #8ef0c2;border-radius:16px;padding:12px;box-shadow:0 12px 35px #0009;color:#edf2f7;font:14px system-ui}
+#gymMusic .gm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#gymMusic .gm-title{font-weight:800;color:#8ef0c2}
+#gymMusic button,#gymMusic select{background:#1b2430;color:#edf2f7;border:1px solid #405060;border-radius:9px;padding:8px;cursor:pointer}
+#gymMusic .gm-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#gymMusic select{flex:1;min-width:0}
+#gymMusic input{width:100%;accent-color:#8ef0c2}
+#gymMusic .gm-note{font-size:11px;color:#9aa8b7;margin-top:7px;line-height:1.35}
+#gymMusic iframe{width:100%;height:0;border:0;display:block}
+@media(max-width:480px){#gymMusic{right:10px;bottom:10px;width:calc(100vw - 20px)}}
+</style>
+<aside id="gymMusic" aria-label="Trình phát nhạc Sơn Tùng M-TP">
+  <div class="gm-head"><span class="gm-title">♫ SON TUNG M-TP · GYM MIX</span><button id="gmHide" type="button" aria-label="Thu gọn">−</button></div>
+  <div id="gmBody">
+    <div class="gm-controls">
+      <select id="gmTrack" aria-label="Chọn bài hát">
+        <option value="SlQR9iu09bQ">Come My Way</option>
+        <option value="niPkap1ozUA">Making My Way</option>
+        <option value="JHSRTU31T14">There's No One at All</option>
+        <option value="search">SuperCar · mở YouTube</option>
+      </select>
+      <button id="gmPlay" type="button">▶ Phát</button>
+      <button id="gmMute" type="button">🔊 Bật tiếng</button>
+    </div>
+    <label class="gm-note" for="gmVolume">Âm lượng</label>
+    <input id="gmVolume" type="range" min="0" max="100" value="55">
+    <div id="gmStatus" class="gm-note">Đang thử khởi chạy im lặng. Chạm “Bật tiếng” nếu trình duyệt chặn âm thanh.</div>
+    <div id="gmPlayer"></div>
+  </div>
+</aside>
+<script>
+(function(){
+  const box=document.getElementById('gymMusic'); if(!box)return;
+  const body=document.getElementById('gmBody'), track=document.getElementById('gmTrack');
+  const play=document.getElementById('gmPlay'), mute=document.getElementById('gmMute');
+  const volume=document.getElementById('gmVolume'), status=document.getElementById('gmStatus');
+  let player=null, ready=false, isPlaying=false, expanded=true, wantsSound=false;
+  const ids=['SlQR9iu09bQ','niPkap1ozUA','JHSRTU31T14'];
+  function loadApi(){
+    if(window.YT&&window.YT.Player){createPlayer();return;}
+    if(!document.querySelector('script[data-gym-youtube-api]')){
+      const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.dataset.gymYoutubeApi='1';document.head.appendChild(s);
+    }
+    const previous=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){if(typeof previous==='function')previous();createPlayer();};
+  }
+  function createPlayer(){
+    if(player||!window.YT||!window.YT.Player)return;
+    player=new YT.Player('gmPlayer',{height:'0',width:'0',videoId:ids[0],playerVars:{autoplay:1,controls:0,playsinline:1,rel:0},
+      events:{onReady:function(e){ready=true;e.target.setVolume(Number(volume.value));e.target.mute();e.target.playVideo();status.textContent='Đang phát im lặng nếu trình duyệt cho phép. Nhấn “Bật tiếng” để nghe.';},
+      onStateChange:function(e){isPlaying=e.data===YT.PlayerState.PLAYING;play.textContent=isPlaying?'⏸ Tạm dừng':'▶ Phát';},
+      onError:function(){status.textContent='Video không phát được ở khu vực/trình duyệt này. Chọn bài khác hoặc mở trên YouTube.';}}});
+  }
+  function selectTrack(){
+    const v=track.value;
+    if(v==='search'){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('Sơn Tùng M-TP SUPERCAR official'), '_blank','noopener');return;}
+    if(!ready){loadApi();status.textContent='Đang tải trình phát…';return;}
+    player.loadVideoById(v);player.setVolume(Number(volume.value));
+    if(wantsSound){player.unMute();mute.textContent='🔇 Tắt tiếng';}else{player.mute();}
+  }
+  track.addEventListener('change',selectTrack);
+  play.addEventListener('click',function(){if(!ready){loadApi();return;}if(isPlaying)player.pauseVideo();else{player.playVideo();if(wantsSound)player.unMute();}});
+  mute.addEventListener('click',function(){wantsSound=!wantsSound;if(!ready){loadApi();status.textContent='Trình phát đang tải; nhấn lại để bật tiếng.';return;}if(wantsSound){player.unMute();player.setVolume(Number(volume.value));mute.textContent='🔇 Tắt tiếng';}else{player.mute();mute.textContent='🔊 Bật tiếng';}});
+  volume.addEventListener('input',function(){if(ready){player.setVolume(Number(volume.value));if(Number(volume.value)>0&&wantsSound)player.unMute();}});
+  document.getElementById('gmHide').addEventListener('click',function(){expanded=!expanded;body.style.display=expanded?'block':'none';this.textContent=expanded?'−':'♫';});
+  loadApi();
+})();
+</script>
+
+</body></html>
