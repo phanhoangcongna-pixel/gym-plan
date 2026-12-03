@@ -287,7 +287,7 @@ host.append(root);
         <option value="SlQR9iu09bQ">Come My Way</option>
         <option value="niPkap1ozUA">Making My Way</option>
         <option value="JHSRTU31T14">There's No One at All</option>
-        <option value="search">SuperCar · mở YouTube</option>
+        <option value="KIvToUOc2Tc">SuperCar</option>
       </select>
       <button id="gmPlay" type="button">▶ Phát</button>
       <button id="gmMute" type="button">🔊 Bật tiếng</button>
@@ -305,7 +305,7 @@ host.append(root);
   const play=document.getElementById('gmPlay'), mute=document.getElementById('gmMute');
   const volume=document.getElementById('gmVolume'), status=document.getElementById('gmStatus');
   let player=null, ready=false, isPlaying=false, expanded=true, wantsSound=false;
-  const ids=['SlQR9iu09bQ','niPkap1ozUA','JHSRTU31T14'];
+  const ids=['SlQR9iu09bQ','KIvToUOc2Tc','niPkap1ozUA','JHSRTU31T14'];
   function loadApi(){
     if(window.YT&&window.YT.Player){createPlayer();return;}
     if(!document.querySelector('script[data-gym-youtube-api]')){
@@ -323,7 +323,7 @@ host.append(root);
   }
   function selectTrack(){
     const v=track.value;
-    if(v==='search'){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('Sơn Tùng M-TP SUPERCAR official'), '_blank','noopener');return;}
+    
     if(!ready){loadApi();status.textContent='Đang tải trình phát…';return;}
     player.loadVideoById(v);player.setVolume(Number(volume.value));
     if(wantsSound){player.unMute();mute.textContent='🔇 Tắt tiếng';}else{player.mute();}
