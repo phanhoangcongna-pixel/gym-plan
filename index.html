@@ -276,7 +276,7 @@ host.append(root);
 #gymMusic select{flex:1;min-width:0}
 #gymMusic input{width:100%;accent-color:#8ef0c2}
 #gymMusic .gm-note{font-size:11px;color:#9aa8b7;margin-top:7px;line-height:1.35}
-#gymMusic iframe{width:100%;height:0;border:0;display:block}
+#gymMusic iframe{width:100%;height:112px;border:0;display:block;border-radius:10px;margin-top:8px}
 @media(max-width:480px){#gymMusic{right:10px;bottom:10px;width:calc(100vw - 20px)}}
 </style>
 <aside id="gymMusic" aria-label="Trình phát nhạc Sơn Tùng M-TP">
@@ -316,7 +316,7 @@ host.append(root);
   }
   function createPlayer(){
     if(player||!window.YT||!window.YT.Player)return;
-    player=new YT.Player('gmPlayer',{height:'0',width:'0',videoId:ids[0],playerVars:{autoplay:1,controls:0,playsinline:1,rel:0},
+    player=new YT.Player('gmPlayer',{height:'112',width:'100%',videoId:ids[0],playerVars:{autoplay:1,controls:0,playsinline:1,rel:0},
       events:{onReady:function(e){ready=true;e.target.setVolume(Number(volume.value));e.target.mute();e.target.playVideo();status.textContent='Đang phát im lặng nếu trình duyệt cho phép. Nhấn “Bật tiếng” để nghe.';},
       onStateChange:function(e){isPlaying=e.data===YT.PlayerState.PLAYING;play.textContent=isPlaying?'⏸ Tạm dừng':'▶ Phát';},
       onError:function(){status.textContent='Video không phát được ở khu vực/trình duyệt này. Chọn bài khác hoặc mở trên YouTube.';}}});
