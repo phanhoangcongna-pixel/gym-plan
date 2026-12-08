@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="70" fill="#050709"/>
-<rect x="14" y="14" width="484" height="484" rx="64" fill="none" stroke="#75edb4" stroke-width="7"/>
-<g fill="#55c987">
-<path d="M92 245Q65 190 96 133q9 31 26 49-20 13-30 63z"/><path d="M115 188q7-55 59-85-7 38-28 62 1 17-31 23z"/><path d="M131 227q7-45 54-66-10 30-34 45z"/><path d="M420 245q27-55-4-112-9 31-26 49 20 13 30 63z"/><path d="M397 188q-7-55-59-85 7 38 28 62-1 17 31 23z"/><path d="M381 227q-7-45-54-66 10 30 34 45z"/>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24346a"/><stop offset="1" stop-color="#0a1026"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g transform="rotate(-24 256 256)">
+<rect x="48" y="241" width="416" height="30" rx="15" fill="#f4f6fc"/>
+<rect x="88" y="196" width="30" height="120" rx="13" fill="#ffc93c"/>
+<rect x="126" y="164" width="36" height="184" rx="15" fill="#ff5d62"/>
+<rect x="170" y="132" width="42" height="248" rx="17" fill="#4c93ff"/>
+<rect x="300" y="132" width="42" height="248" rx="17" fill="#4c93ff"/>
+<rect x="350" y="164" width="36" height="184" rx="15" fill="#ff5d62"/>
+<rect x="394" y="196" width="30" height="120" rx="13" fill="#ffc93c"/>
 </g>
-<g fill="#c6c6c6" stroke="#30343a" stroke-width="2">
-<path d="M196 113q13-34 48-39 39 1 59 34 14 29 5 54-5 15-20 31l-9 39h-83l-8-36q-22-21-23-50 1-24 18-38z"/>
-<path d="M158 240q-42 17-64 70l-20 71h81l31-52 15 79h112l15-79 31 52h81l-20-71q-22-53-64-70l-45-15-39 31-39-31z"/>
-</g>
-<g fill="#7b7b7b"><path d="M203 122q26-30 56-13 18 12 22 32l-21 25-35-5-26-27z"/><path d="M191 202l21 32 43 12 43-12 21-32-11 38-53 20-53-20z"/></g>
-<g fill="#fff"><rect x="144" y="299" width="24" height="65" rx="7"/><rect x="118" y="312" width="22" height="40" rx="6"/><rect x="169" y="284" width="24" height="92" rx="7"/><rect x="193" y="271" width="27" height="118" rx="8"/><rect x="295" y="271" width="27" height="118" rx="8"/><rect x="322" y="284" width="24" height="92" rx="7"/><rect x="346" y="312" width="22" height="40" rx="6"/><rect x="368" y="299" width="24" height="65" rx="7"/><rect x="214" y="326" width="84" height="15" rx="7"/></g>
-<text x="256" y="421" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="63" letter-spacing="-2" fill="#f3f4f6">GYM <tspan fill="#7be8ad">PLANS</tspan></text>
-<path d="M120 449q136-18 272 0" fill="none" stroke="#75edb4" stroke-width="6" stroke-linecap="round"/>
 </svg>
